@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import PolicyPage, SiteSettings
+from .models import FAQ, PolicyPage, SiteSettings
 
 
 @admin.register(SiteSettings)
@@ -18,3 +18,10 @@ class PolicyPageAdmin(admin.ModelAdmin):
 
     def has_add_permission(self, request):
         return PolicyPage.objects.count() < len(PolicyPage.Slug.choices)
+
+
+@admin.register(FAQ)
+class FAQAdmin(admin.ModelAdmin):
+    list_display = ("question", "is_approved", "order")
+    list_editable = ("is_approved", "order")
+    search_fields = ("question", "keywords", "answer")

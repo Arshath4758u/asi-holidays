@@ -34,3 +34,22 @@ export const submitQuoteCheck = (body) => request("/ai/quote-check/", { method: 
 
 // Phase 3
 export const smartSearch = (body) => request("/search/", { method: "POST", body: JSON.stringify(body) });
+// Phase C / D / E (backend-only features, now used by pages)
+export const getFaqAnswer = (question) => request("/faq/", { method: "POST", body: JSON.stringify({ question }) });
+export const getReviews = () => request("/reviews/");
+export const submitReview = (body) => request("/reviews/", { method: "POST", body: JSON.stringify(body) });
+export const getConsultants = () => request("/consultants/");
+export const getCallSlots = () => request("/call-slots/");
+export const bookCall = (body) => request("/book-call/", { method: "POST", body: JSON.stringify(body) });
+export const getSeoPage = (slug) => request(`/seo/${slug}/`);
+export const getOffers = () => request("/offers/");
+export const getOffer = (slug) => request(`/offers/${slug}/`);
+export const unsubscribe = (whatsapp_number) =>
+  request("/unsubscribe/", { method: "POST", body: JSON.stringify({ whatsapp_number }) });
+export const getLeavePlan = (params) => {
+  const clean = Object.fromEntries(Object.entries(params).filter(([, v]) => v !== "" && v != null));
+  return request(`/leave-plan/?${new URLSearchParams(clean).toString()}`);
+};
+
+// Cost simulator (indicative prices from admin-set pricing rules)
+export const getEstimate = (body) => request("/pricing/estimate/", { method: "POST", body: JSON.stringify(body) });

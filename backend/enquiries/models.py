@@ -1,6 +1,14 @@
+from datetime import timedelta
+
+from django.conf import settings
 from django.db import models
+from django.utils import timezone
 
 from packages.models import Package
+
+# Leads that still need a follow-up call or message.
+OPEN_STATUSES = ("contacted", "quoted")
+FOLLOW_UP_DAYS = 2
 
 
 class Enquiry(models.Model):
@@ -11,7 +19,6 @@ class Enquiry(models.Model):
         WON = "won", "Booked"
         LOST = "lost", "Lost"
 
-    # Reserved for Phase 2A lead scoring
     class Score(models.TextChoices):
         HOT = "hot", "Hot"
         WARM = "warm", "Warm"
@@ -36,9 +43,34 @@ class Enquiry(models.Model):
     ai_summary = models.TextField(blank=True)
     language = models.CharField(max_length=30, blank=True)
 
+    # Pipeline and staff ownership
+    assigned_to = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL,
+        related_name="assigned_enquiries", help_text="Staff member who owns this lead",
+    )
+    status_changed_at = models.DateTimeField(null=True, blank=True, editable=False)
+    next_follow_up = models.DateField(null=True, blank=True, help_text="When to call or message again")
+
     class Meta:
         ordering = ["-created_at"]
         verbose_name_plural = "enquiries"
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._loaded_status = self.__dict__.get("status")
+
+    def save(self, *args, **kwargs):
+        if self.pk is None or self.status != getattr(self, "_loaded_status", None):
+            self.status_changed_at = timezone.now()
+            if self.status in OPEN_STATUSES and not self.next_follow_up:
+                self.next_follow_up = timezone.localdate() + timedelta(days=FOLLOW_UP_DAYS)
+        super().save(*args, **kwargs)
+        self._loaded_status = self.status
+
+    @property
+    def follow_up_due(self):
+        return bool(self.next_follow_up and self.status in OPEN_STATUSES
+                    and self.next_follow_up <= timezone.localdate())
 
     def __str__(self):
         return f"{self.name} - {self.destination or 'general'}"

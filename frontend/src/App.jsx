@@ -17,6 +17,16 @@ import RoomNew from "./pages/RoomNew";
 import Room from "./pages/Room";
 import QuoteCheck from "./pages/QuoteCheck";
 import Search from "./pages/Search";
+import Faq from "./pages/Faq";
+import Reviews from "./pages/Reviews";
+import Consultants from "./pages/Consultants";
+import BookCall from "./pages/BookCall";
+import Unsubscribe from "./pages/Unsubscribe";
+import Offers from "./pages/Offers";
+import OfferDetail from "./pages/OfferDetail";
+import LeavePlanner from "./pages/LeavePlanner";
+import CostSimulator from "./pages/CostSimulator";
+
 function RouteEffects() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
@@ -46,6 +56,15 @@ export default function App() {
           <Route path="/room/:code" element={<Room />} />
           <Route path="/check-my-quote" element={<QuoteCheck />} />
           <Route path="/search" element={<Search />} />
+          <Route path="/faq" element={<Faq />} />
+          <Route path="/reviews" element={<Reviews />} />
+          <Route path="/consultants" element={<Consultants />} />
+          <Route path="/book-call" element={<BookCall />} />
+          <Route path="/unsubscribe" element={<Unsubscribe />} />
+          <Route path="/offers" element={<Offers />} />
+          <Route path="/offers/:slug" element={<OfferDetail />} />
+          <Route path="/leave-planner" element={<LeavePlanner />} />
+          <Route path="/cost-simulator" element={<CostSimulator />} />
           <Route path="*" element={<div className="wrap section"><p>Page not found. <Link className="link" to="/">Go home</Link></p></div>} />
         </Routes>
       </main>

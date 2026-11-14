@@ -1,0 +1,53 @@
+{% extends "admin/base_site.html" %}
+{% block title %}Reports | {{ site_title|default:"ASI Holidays" }}{% endblock %}
+{% block content %}
+<style>
+  .rp-cards { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+  .rp-card { background: #fff; border: 1px solid #e4dcc8; border-radius: 10px; padding: 14px 18px; min-width: 160px; }
+  .rp-card b { display: block; font-size: 26px; color: #0a1a44; }
+  .rp-card span { color: #55608a; font-size: 13px; }
+  .rp-section { background: #fff; border: 1px solid #e4dcc8; border-radius: 10px; padding: 14px 18px; margin-bottom: 18px; }
+  .rp-row { display: grid; grid-template-columns: 140px 1fr 50px; gap: 10px; align-items: center; margin: 6px 0; font-size: 14px; }
+  .rp-bar { background: #eef1f8; border-radius: 6px; height: 18px; overflow: hidden; }
+  .rp-bar i { display: block; height: 100%; background: #f2a51a; border-radius: 6px; }
+  .rp-week { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; align-items: end; height: 160px; }
+  .rp-col { text-align: center; font-size: 12px; color: #55608a; }
+  .rp-col i { display: block; background: #0a1a44; border-radius: 6px 6px 0 0; min-height: 2px; margin-bottom: 4px; }
+</style>
+
+<h1>Reports</h1>
+<p style="color:#55608a">Owners only. Figures are counted live from the enquiry records.</p>
+
+<div class="rp-cards">
+  <div class="rp-card"><b>{{ total }}</b><span>All enquiries</span></div>
+  <div class="rp-card"><b>{{ last_30_days }}</b><span>Last 30 days</span></div>
+  <div class="rp-card"><b>{{ open_leads }}</b><span>Open leads</span></div>
+  <div class="rp-card"><b>{{ follow_ups_due }}</b><span>Follow-ups due now</span></div>
+  <div class="rp-card"><b>{{ conversion_percent }}%</b><span>Booked (of all enquiries)</span></div>
+</div>
+
+<div class="rp-section">
+  <h2>Enquiries per week (last 8 weeks)</h2>
+  <div class="rp-week">
+    {% for w in weeks %}
+      <div class="rp-col"><i style="height: {{ w.pct }}%"></i>{{ w.count }}<br>{{ w.label }}</div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="rp-section">
+  <h2>Pipeline</h2>
+  {% for f in funnel %}
+    <div class="rp-row"><span>{{ f.label }}</span><div class="rp-bar"><i style="width: {{ f.pct }}%"></i></div><span>{{ f.count }}</span></div>
+  {% endfor %}
+</div>
+
+<div class="rp-section">
+  <h2>Top destinations asked about</h2>
+  {% for d in destinations %}
+    <div class="rp-row"><span>{{ d.label }}</span><div class="rp-bar"><i style="width: {{ d.pct }}%"></i></div><span>{{ d.count }}</span></div>
+  {% empty %}
+    <p style="color:#55608a">No destinations recorded yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

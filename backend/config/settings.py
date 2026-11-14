@@ -122,10 +122,12 @@ ENQUIRY_NOTIFY_EMAILS = [e.strip() for e in os.environ.get("ENQUIRY_NOTIFY_EMAIL
 
 
 # --- Phase 2: AI, WhatsApp concierge ---
-INSTALLED_APPS += ["ai", "trips", "insights"]
+INSTALLED_APPS += ["ai", "trips", "insights", "quotes", "trust", "growth", "leave", "pricing", "reports"]
+# Public site address, used for the sitemap and robots.txt.
+SITE_URL = os.environ.get("SITE_URL", "https://asiholidays.in")
 TEMPLATES[0]["DIRS"] = [BASE_DIR / "templates"]
 REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"].update(
-    {"ai": "20/hour", "search": "40/hour", "quote_check": "5/hour", "room_create": "10/hour", "room_vote": "120/hour"}
+    {"ai": "20/hour", "search": "40/hour", "quote_check": "5/hour", "room_create": "10/hour", "room_vote": "120/hour", "faq": "60/hour", "review": "5/hour", "call_book": "10/hour", "unsubscribe": "20/hour", "estimate": "60/hour"}
 )
 ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
 ANTHROPIC_MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-5")

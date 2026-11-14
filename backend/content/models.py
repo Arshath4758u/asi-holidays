@@ -49,3 +49,19 @@ class PolicyPage(models.Model):
 
     def __str__(self):
         return self.title
+
+
+class FAQ(models.Model):
+    question = models.CharField(max_length=200)
+    keywords = models.CharField(max_length=200, blank=True,
+                                help_text="Comma separated words customers may use, e.g. refund, cancel, money back")
+    answer = models.TextField(help_text="Write only answers Mr. Ameer has approved")
+    is_approved = models.BooleanField(default=False, help_text="Only approved answers are shown on the site")
+    order = models.PositiveSmallIntegerField(default=0)
+
+    class Meta:
+        ordering = ["order", "id"]
+        verbose_name = "FAQ"
+
+    def __str__(self):
+        return self.question

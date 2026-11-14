@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import Brand from "./Brand";
+import DestinationsMenu from "./DestinationsMenu";
 import WhatsAppButton from "./WhatsAppButton";
 
 const LINKS = [
@@ -19,6 +20,7 @@ export default function Header() {
       <div className="wrap header-row">
         <Brand />
         <nav className={open ? "nav open" : "nav"} aria-label="Main">
+          <DestinationsMenu onNavigate={() => setOpen(false)} />
           {LINKS.map(([label, to]) => (
             <Link key={label} to={to} onClick={() => setOpen(false)}>{label}</Link>
           ))}
