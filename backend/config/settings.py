@@ -117,14 +117,14 @@ EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "587"))
 EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
 EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
 EMAIL_USE_TLS = os.environ.get("EMAIL_USE_TLS", "1") == "1"
-DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "ASI Holidays <no-reply@asiholidays.in>")
+DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "ASI Global Travel <no-reply@asiglobaltravel.com>")
 ENQUIRY_NOTIFY_EMAILS = [e.strip() for e in os.environ.get("ENQUIRY_NOTIFY_EMAILS", "").split(",") if e.strip()]
 
 
 # --- Phase 2: AI, WhatsApp concierge ---
-INSTALLED_APPS += ["ai", "trips", "insights", "quotes", "trust", "growth", "leave", "pricing", "reports"]
+INSTALLED_APPS += ["ai", "trips", "insights", "quotes", "trust", "growth", "leave", "pricing", "reports", "international"]
 # Public site address, used for the sitemap and robots.txt.
-SITE_URL = os.environ.get("SITE_URL", "https://asiholidays.in")
+SITE_URL = os.environ.get("SITE_URL", "https://asiglobaltravel.com")
 TEMPLATES[0]["DIRS"] = [BASE_DIR / "templates"]
 REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"].update(
     {"ai": "20/hour", "search": "40/hour", "quote_check": "5/hour", "room_create": "10/hour", "room_vote": "120/hour", "faq": "60/hour", "review": "5/hour", "call_book": "10/hour", "unsubscribe": "20/hour", "estimate": "60/hour"}

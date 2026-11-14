@@ -5,12 +5,12 @@ import { useSite } from "../site";
 const OFFER = ["India holidays", "International tours", "Family holidays", "Honeymoon packages", "Group tours", "Custom itineraries", "Corporate travel"];
 
 export default function About() {
-  useDocumentTitle("About us", "ASI Holidays plans personal holidays across India and abroad.");
+  useDocumentTitle("About us", "ASI Global Travel plans personal holidays across India and abroad.");
   const s = useSite();
   return (
     <section className="section">
       <div className="wrap">
-        <h1 className="h2">About ASI Holidays</h1>
+        <h1 className="h2">About ASI Global Travel</h1>
         <p className="lead-dark">A travel business that plans personal holidays across India and abroad.</p>
         <div className="about-grid">
           <p>{s.about_text}</p>

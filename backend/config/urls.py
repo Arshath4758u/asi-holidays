@@ -6,8 +6,8 @@ from django.urls import include, path
 from growth.views import robots_txt, sitemap_xml
 from reports.views import dashboard as reports_dashboard
 
-admin.site.site_header = "ASI Holidays Admin"
-admin.site.site_title = "ASI Holidays"
+admin.site.site_header = "ASI Global Travel Admin"
+admin.site.site_title = "ASI Global Travel"
 admin.site.index_title = "Packages and enquiries"
 
 urlpatterns = [
@@ -22,6 +22,7 @@ urlpatterns = [
     path("api/", include("growth.urls")),
     path("api/", include("leave.urls")),
     path("api/", include("pricing.urls")),
+    path("api/", include("international.urls")),
     path("sitemap.xml", sitemap_xml),
     path("robots.txt", robots_txt),
 ]

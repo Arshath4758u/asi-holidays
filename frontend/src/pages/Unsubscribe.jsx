@@ -3,7 +3,7 @@ import { unsubscribe } from "../api";
 import { useDocumentTitle } from "../hooks";
 
 export default function Unsubscribe() {
-  useDocumentTitle("Stop messages", "Stop receiving broadcast messages from ASI Holidays.");
+  useDocumentTitle("Stop messages", "Stop receiving broadcast messages from ASI Global Travel.");
   const [number, setNumber] = useState("");
   const [message, setMessage] = useState("");
 

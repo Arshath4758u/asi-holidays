@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { DESTINATION_GROUPS } from "../data/destinations";
+import { DESTINATION_GROUPS, slugOf } from "../data/destinations";
 
 // Desktop: opens on hover (and keyboard focus). Phones: opens when tapped.
 function canHover() {
@@ -10,19 +10,43 @@ function canHover() {
 export default function DestinationsMenu({ onNavigate }) {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
+  const closeTimer = useRef(null);
+
+  // Keep the menu open for a moment after the pointer leaves, so the mouse can cross the gap.
+  const cancelClose = () => {
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+  };
+  const openNow = () => {
+    cancelClose();
+    setOpen(true);
+  };
+  const closeSoon = () => {
+    cancelClose();
+    closeTimer.current = setTimeout(() => setOpen(false), 300);
+  };
 
   useEffect(() => {
     function onDocClick(e) {
-      if (ref.current && !ref.current.contains(e.target)) setOpen(false);
+      if (ref.current && !ref.current.contains(e.target)) {
+        cancelClose();
+        setOpen(false);
+      }
     }
     function onKey(e) {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        cancelClose();
+        setOpen(false);
+      }
     }
     document.addEventListener("mousedown", onDocClick);
     document.addEventListener("keydown", onKey);
     return () => {
       document.removeEventListener("mousedown", onDocClick);
       document.removeEventListener("keydown", onKey);
+      cancelClose();
     };
   }, []);
 
@@ -30,11 +54,14 @@ export default function DestinationsMenu({ onNavigate }) {
     <div
       className="dest"
       ref={ref}
-      onMouseEnter={() => canHover() && setOpen(true)}
-      onMouseLeave={() => canHover() && setOpen(false)}
-      onFocus={() => canHover() && setOpen(true)}
+      onMouseEnter={() => canHover() && openNow()}
+      onMouseLeave={() => canHover() && closeSoon()}
+      onFocus={() => canHover() && openNow()}
       onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+        if (!e.currentTarget.contains(e.relatedTarget)) {
+          cancelClose();
+          setOpen(false);
+        }
       }}
     >
       <button
@@ -49,7 +76,7 @@ export default function DestinationsMenu({ onNavigate }) {
         Destinations
       </button>
       {open && (
-        <div className="dest-panel" role="menu">
+        <div className="dest-panel" role="menu" onMouseEnter={cancelClose} onMouseLeave={() => canHover() && closeSoon()}>
           {DESTINATION_GROUPS.map((group) => (
             <div className="dest-col" key={group.title}>
               <h4>{group.title}</h4>
@@ -57,8 +84,9 @@ export default function DestinationsMenu({ onNavigate }) {
                 {group.items.map((place) => (
                   <li key={`${group.title}-${place}`}>
                     <Link
-                      to={`/search?q=${encodeURIComponent(place)}`}
+                      to={`/destinations#${slugOf(place)}`}
                       onClick={() => {
+                        cancelClose();
                         setOpen(false);
                         onNavigate?.();
                       }}

@@ -13,7 +13,7 @@ function Stars({ value }) {
 }
 
 export default function Reviews() {
-  useDocumentTitle("Customer reviews", "What travellers say about trips planned with ASI Holidays.");
+  useDocumentTitle("Customer reviews", "What travellers say about trips planned with ASI Global Travel.");
   const [reviews, setReviews] = useState([]);
   const [form, setForm] = useState(EMPTY);
   const [state, setState] = useState({ status: "idle", errors: {}, message: "" });
@@ -74,7 +74,7 @@ export default function Reviews() {
               <label>Your review<textarea rows="4" value={form.text} onChange={set("text")} required />{err("text")}</label>
               <label className="check">
                 <input type="checkbox" checked={form.consent_publish} onChange={set("consent_publish")} />
-                I agree that ASI Holidays may publish this review.
+                I agree that ASI Global Travel may publish this review.
               </label>
               {err("consent_publish")}
               <input className="hp" tabIndex="-1" autoComplete="off" aria-hidden="true" value={form.website} onChange={set("website")} name="website" />

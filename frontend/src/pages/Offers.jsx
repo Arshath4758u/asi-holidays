@@ -4,7 +4,7 @@ import { getOffers } from "../api";
 import { useDocumentTitle } from "../hooks";
 
 export default function Offers() {
-  useDocumentTitle("Current offers", "Seasonal holiday offers from ASI Holidays.");
+  useDocumentTitle("Current offers", "Seasonal holiday offers from ASI Global Travel.");
   const [offers, setOffers] = useState(null);
 
   useEffect(() => {

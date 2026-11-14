@@ -129,7 +129,7 @@ def search(query, budget, request=None):
     if budget_info:
         budget_info["alternatives"] = shape(alternatives)
     if not intro:
-        intro = ("These approved ASI Holidays packages match your search. A consultant confirms every quote." if matches
+        intro = ("These approved ASI Global Travel packages match your search. A consultant confirms every quote." if matches
                  else "We could not find an exact match. Tell us what you want on WhatsApp and a consultant will help.")
     return {"intro": intro, "matches": matches, "budget": budget_info, "ai": ai_ok}
 

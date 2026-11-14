@@ -8,7 +8,7 @@ import WhatsAppButton from "../components/WhatsAppButton";
 const EXAMPLES = ["5 days in Kerala for 4", "Honeymoon, Europe, May", "Long weekend near Chennai"];
 
 export default function Planner() {
-  useDocumentTitle("AI trip planner", "Describe your trip in one line and see matching ASI Holidays packages.");
+  useDocumentTitle("AI trip planner", "Describe your trip in one line and see matching ASI Global Travel packages.");
   const [params] = useSearchParams();
   const [query, setQuery] = useState(params.get("q") || "");
   const [state, setState] = useState({ status: "idle" });
@@ -46,7 +46,7 @@ export default function Planner() {
             {state.matches.length > 0 ? (
               <div className="grid">{state.matches.map((m) => <PackageCard key={m.package.slug} pkg={m.package} reason={m.reason} />)}</div>
             ) : (
-              <WhatsAppButton label="Plan it with a consultant on WhatsApp" message={`Hi ASI Holidays, I'd like help with this trip: ${query}`} />
+              <WhatsAppButton label="Plan it with a consultant on WhatsApp" message={`Hi ASI Global Travel, I'd like help with this trip: ${query}`} />
             )}
           </>
         )}

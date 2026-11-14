@@ -80,7 +80,7 @@ export default function Room() {
           <div className="side-card static">
             <h3>Total for {room.travellers} travellers</h3>
             <p>{leader.package.title}: ₹{rupees(leader.total)} · ₹{rupees(leader.per_person)} per person (indicative). Final quote confirmed by a consultant.</p>
-            <WhatsAppButton variant="outline" label="Get a checked quote on WhatsApp" message={`Hi ASI Holidays, our group (${room.travellers} travellers) is leaning towards "${leader.package.title}". Room: ${link}`} />
+            <WhatsAppButton variant="outline" label="Get a checked quote on WhatsApp" message={`Hi ASI Global Travel, our group (${room.travellers} travellers) is leaning towards "${leader.package.title}". Room: ${link}`} />
           </div>
         )}
       </div>

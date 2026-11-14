@@ -13,7 +13,7 @@ const GROUPS = [
 ];
 
 export default function Packages() {
-  useDocumentTitle("Holiday packages", "Browse approved ASI Holidays packages for India and international trips.");
+  useDocumentTitle("Holiday packages", "Browse approved ASI Global Travel packages for India and international trips.");
   const [params, setParams] = useSearchParams();
   const [items, setItems] = useState(null);
 
@@ -36,7 +36,7 @@ export default function Packages() {
     <section className="section">
       <div className="wrap">
         <h1 className="h2">Holiday packages</h1>
-        <p className="lead-dark">Browse approved ASI Holidays packages, or tell us what you need.</p>
+        <p className="lead-dark">Browse approved ASI Global Travel packages, or tell us what you need.</p>
         <SearchBox />
         <div className="layout-filters">
           <aside className="filters">

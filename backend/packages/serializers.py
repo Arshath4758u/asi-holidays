@@ -16,6 +16,7 @@ class PackageListSerializer(serializers.ModelSerializer):
         fields = [
             "id", "title", "slug", "region", "region_label", "category", "category_label",
             "destination", "duration_days", "price_from", "summary", "image", "is_featured",
+            "tour_type", "departure_cities",
             "suits_vegetarian", "suits_jain", "suits_halal", "suits_kids", "suits_seniors",
         ]
 

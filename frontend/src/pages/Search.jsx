@@ -38,7 +38,7 @@ export default function Search() {
     setParams(p);
   };
 
-  const whatsappMsg = `Hi ASI Holidays, I'm looking for: ${q || "a holiday"}${budget ? ` (budget up to ₹${budget} per person)` : ""}`;
+  const whatsappMsg = `Hi ASI Global Travel, I'm looking for: ${q || "a holiday"}${budget ? ` (budget up to ₹${budget} per person)` : ""}`;
 
   return (
     <section className="section">

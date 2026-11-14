@@ -25,9 +25,9 @@ def build_quote_pdf(quote):
     body = styles["BodyText"]
     buf = BytesIO()
     doc = SimpleDocTemplate(buf, pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm,
-                            topMargin=16 * mm, bottomMargin=16 * mm, title=f"ASI Holidays quote {quote.pk}")
+                            topMargin=16 * mm, bottomMargin=16 * mm, title=f"ASI Global Travel quote {quote.pk}")
     story = [
-        Paragraph('<font color="#0a1a44" size="20"><b>ASI Holidays</b></font>', body),
+        Paragraph('<font color="#0a1a44" size="20"><b>ASI Global Travel</b></font>', body),
         Paragraph("Indicative quote", styles["Heading3"]),
         Spacer(1, 6),
         Paragraph(f"<b>Prepared for:</b> {escape(quote.enquiry.name)}", body),

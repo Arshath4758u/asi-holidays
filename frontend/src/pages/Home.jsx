@@ -107,7 +107,7 @@ export default function Home() {
             <h2>Plan your trip on WhatsApp</h2>
             <p>Message us in your own language. A consultant checks every quote before it reaches you.</p>
           </div>
-          <WhatsAppButton variant="gold" label="Chat on WhatsApp" message="Hi ASI Holidays, I'd like to plan a trip." />
+          <WhatsAppButton variant="gold" label="Chat on WhatsApp" message="Hi ASI Global Travel, I'd like to plan a trip." />
         </div>
       </section>
     </>

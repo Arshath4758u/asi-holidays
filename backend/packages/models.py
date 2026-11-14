@@ -14,11 +14,18 @@ class Package(models.Model):
         CORPORATE = "corporate", "Corporate travel"
         CUSTOM = "custom", "Customised itinerary"
 
+    class TourType(models.TextChoices):
+        FIT = "fit", "FIT (independent travellers)"
+        GROUP = "group", "Fixed group departure"
+
     title = models.CharField(max_length=200)
     slug = models.SlugField(unique=True)
     region = models.CharField(max_length=15, choices=Region.choices, default=Region.INDIA)
     category = models.CharField(max_length=20, choices=Category.choices, default=Category.HOLIDAY, help_text="Trip type")
     destination = models.CharField(max_length=120)
+    tour_type = models.CharField(max_length=10, choices=TourType.choices, default=TourType.FIT)
+    departure_cities = models.CharField(max_length=200, blank=True,
+                                        help_text="Comma separated, e.g. Trichy, Chennai, Bengaluru, Coimbatore")
     duration_days = models.PositiveSmallIntegerField()
     price_from = models.DecimalField(max_digits=10, decimal_places=0, help_text="Per person, INR")
     summary = models.TextField(help_text="One-line highlight shown on cards")

@@ -43,7 +43,7 @@ export default function Faq() {
           {state.result && !state.result.matched && (
             <div className="answer-box">
               <p>{state.result.message}</p>
-              <WhatsAppButton variant="gold" label="Chat on WhatsApp" message={`Hi ASI Holidays, I have a question: ${question}`} />
+              <WhatsAppButton variant="gold" label="Chat on WhatsApp" message={`Hi ASI Global Travel, I have a question: ${question}`} />
             </div>
           )}
         </div>

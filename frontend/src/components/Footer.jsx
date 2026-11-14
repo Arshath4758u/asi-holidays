@@ -9,7 +9,7 @@ export default function Footer() {
       <div className="wrap footer-grid">
         <div>
           <Brand onDark />
-          <p className="muted-light">asiholidays.in</p>
+          <p className="muted-light">asiglobaltravel.com</p>
           <p><Link to="/about">About us</Link></p>
           <p><Link to="/quiz">Travel mood quiz</Link></p>
           <p><Link to="/rooms/new">Group trip room</Link></p>

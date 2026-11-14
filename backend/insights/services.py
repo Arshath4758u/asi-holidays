@@ -17,7 +17,7 @@ from .models import InsightReport
 logger = logging.getLogger(__name__)
 
 SYSTEM_INSIGHTS = (
-    "You write a short weekly briefing for the owner of ASI Holidays, a travel agency. The owner is not technical. "
+    "You write a short weekly briefing for the owner of ASI Global Travel, a travel agency. The owner is not technical. "
     "Use only the numbers inside <stats>. Never invent a figure. Plain text, no markdown symbols. Format: a one-line headline, "
     "then 'What went well' (up to 2 lines), 'What needs attention' (up to 3 lines; mention unanswered enquiries and quotes not followed up if the numbers show them), "
     "then 'Do this week' (up to 3 concrete actions). Under 170 words."
@@ -100,7 +100,7 @@ def email_report(report):
     if not settings.ENQUIRY_NOTIFY_EMAILS:
         return False
     try:
-        send_mail(f"ASI Holidays weekly insights: {report.period_start} to {report.period_end}", report.summary,
+        send_mail(f"ASI Global Travel weekly insights: {report.period_start} to {report.period_end}", report.summary,
                   settings.DEFAULT_FROM_EMAIL, settings.ENQUIRY_NOTIFY_EMAILS)
     except Exception:
         logger.exception("Could not email insights report")

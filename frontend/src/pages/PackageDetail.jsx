@@ -28,7 +28,7 @@ export default function PackageDetail() {
   if (missing) return <div className="wrap section"><p>Package not found. <Link className="link" to="/packages">See all packages</Link></p></div>;
   if (!pkg) return <div className="wrap section"><p>Loading...</p></div>;
 
-  const msg = `Hi ASI Holidays, I'm interested in "${pkg.title}". Please share details.`;
+  const msg = `Hi ASI Global Travel, I'm interested in "${pkg.title}". Please share details.`;
 
   return (
     <section className="section">

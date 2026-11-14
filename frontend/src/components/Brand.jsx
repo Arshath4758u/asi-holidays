@@ -5,8 +5,8 @@ import { Link } from "react-router-dom";
 export default function Brand({ onDark = false }) {
   const [hasLogo, setHasLogo] = useState(true);
   return (
-    <Link to="/" className={onDark ? "brand brand-box" : "brand"} aria-label="ASI Holidays home">
-      {hasLogo ? <img src="/logo.png" alt="ASI Holidays" onError={() => setHasLogo(false)} /> : <span>ASI Holidays</span>}
+    <Link to="/" className={onDark ? "brand brand-box" : "brand"} aria-label="ASI Global Travel home">
+      {hasLogo ? <img src="/logo.png" alt="ASI Global Travel" onError={() => setHasLogo(false)} /> : <span>ASI Global Travel</span>}
     </Link>
   );
 }

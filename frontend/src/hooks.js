@@ -2,7 +2,7 @@ import { useEffect } from "react";
 
 export function useDocumentTitle(title, description) {
   useEffect(() => {
-    document.title = title ? `${title} | ASI Holidays` : "ASI Holidays | Holidays planned personally";
+    document.title = title ? `${title} | ASI Global Travel` : "ASI Global Travel | Holidays planned personally";
     if (description) {
       let m = document.querySelector('meta[name="description"]');
       if (!m) {

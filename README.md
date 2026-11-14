@@ -1,4 +1,4 @@
-# ASI Holidays - Phase 1
+# ASI Global Travel - Phase 1
 
 Django + PostgreSQL backend, React (Vite) frontend. Enquiry-first travel site.
 

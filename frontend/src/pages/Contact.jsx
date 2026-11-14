@@ -28,7 +28,7 @@ export default function Contact() {
               {s.address && <p>{s.address}</p>}
               {s.opening_hours && <p>{s.opening_hours}</p>}
             </div>
-            <WhatsAppButton variant="gold" className="btn-block gap" label="Chat on WhatsApp" message="Hi ASI Holidays, I have a question." />
+            <WhatsAppButton variant="gold" className="btn-block gap" label="Chat on WhatsApp" message="Hi ASI Global Travel, I have a question." />
             {s.address && (
               <iframe
                 className="map"

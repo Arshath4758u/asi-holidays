@@ -16,8 +16,8 @@ SYSTEM = (
 def _fallback(package):
     summary = (getattr(package, "summary", "") or "").strip()
     return {
-        "meta_title": f"{package.title} | ASI Holidays"[:MAX_TITLE],
-        "meta_description": (summary or f"Plan {package.title} with ASI Holidays. Personal planning and a checked quote.")[:MAX_DESC],
+        "meta_title": f"{package.title} | ASI Global Travel"[:MAX_TITLE],
+        "meta_description": (summary or f"Plan {package.title} with ASI Global Travel. Personal planning and a checked quote.")[:MAX_DESC],
         "body": summary or package.inclusions or "",
     }
 

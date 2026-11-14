@@ -55,11 +55,11 @@ class UnsubscribeView(APIView):
         if 10 <= len(number) <= 13:
             Unsubscribe.objects.get_or_create(whatsapp_number=number)
         # Same answer whether or not the number was known, so nobody can probe the list.
-        return Response({"ok": True, "message": "You will not receive broadcast messages from ASI Holidays."})
+        return Response({"ok": True, "message": "You will not receive broadcast messages from ASI Global Travel."})
 
 
 def _base():
-    return getattr(settings, "SITE_URL", "https://asiholidays.in").rstrip("/")
+    return getattr(settings, "SITE_URL", "https://asiglobaltravel.com").rstrip("/")
 
 
 def sitemap_xml(request):

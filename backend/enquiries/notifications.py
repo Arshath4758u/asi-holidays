@@ -13,7 +13,7 @@ def notify_team(enquiry):
         return
     when = enquiry.departure_date or enquiry.travel_month or "not given"
     body = (
-        f"New enquiry on asiholidays.in\n\n"
+        f"New enquiry on asiglobaltravel.com\n\n"
         f"Name: {enquiry.name}\n"
         f"WhatsApp: {enquiry.whatsapp_number}\n"
         f"Email: {enquiry.email or '-'}\n"

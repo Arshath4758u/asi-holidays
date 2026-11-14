@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import Brand from "./Brand";
+import CurrencySelect from "./CurrencySelect";
 import DestinationsMenu from "./DestinationsMenu";
 import WhatsAppButton from "./WhatsAppButton";
 
@@ -25,7 +26,8 @@ export default function Header() {
             <Link key={label} to={to} onClick={() => setOpen(false)}>{label}</Link>
           ))}
         </nav>
-        <WhatsAppButton className="header-wa" message="Hi ASI Holidays, I'd like help planning a holiday." />
+        <CurrencySelect />
+        <WhatsAppButton className="header-wa" message="Hi ASI Global Travel, I'd like help planning a holiday." />
         <button className="burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>≡</button>
       </div>
     </header>

@@ -8,7 +8,7 @@ const DEFAULTS = {
   address: "",
   opening_hours: "",
   response_time: "2 working hours",
-  about_text: "ASI Holidays (ASI Global Travel) plans holidays and tours for individuals, families, groups and corporate clients.",
+  about_text: "ASI Global Travel plans holidays and tours for individuals, families, groups and corporate clients.",
   mission: "Make holiday planning simple, personal and trustworthy for every traveller.",
 };
 

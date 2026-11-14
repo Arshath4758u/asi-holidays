@@ -26,7 +26,7 @@ export default function Quiz() {
   };
 
   const share = async () => {
-    const text = `I am ${result.mood.title}! ${result.mood.line} Find your travel mood with ASI Holidays:`;
+    const text = `I am ${result.mood.title}! ${result.mood.line} Find your travel mood with ASI Global Travel:`;
     const url = `${window.location.origin}/quiz`;
     if (navigator.share) { try { await navigator.share({ title: result.mood.title, text, url }); return; } catch { /* cancelled */ } }
     window.open(`https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`, "_blank", "noopener");

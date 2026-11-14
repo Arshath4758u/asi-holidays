@@ -53,3 +53,12 @@ export const getLeavePlan = (params) => {
 
 // Cost simulator (indicative prices from admin-set pricing rules)
 export const getEstimate = (body) => request("/pricing/estimate/", { method: "POST", body: JSON.stringify(body) });
+
+// International: currencies, destination pages and the mobile finder
+export const getCurrencies = () => request("/currencies/");
+export const getDestinations = () => request("/destinations/");
+export const getDestination = (slug) => request(`/destinations/${slug}/`);
+export const getFinder = (params) => {
+  const clean = Object.fromEntries(Object.entries(params).filter(([, v]) => v !== "" && v != null));
+  return request(`/finder/?${new URLSearchParams(clean).toString()}`);
+};

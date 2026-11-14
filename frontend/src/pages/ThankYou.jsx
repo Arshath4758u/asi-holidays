@@ -15,7 +15,7 @@ export default function ThankYou() {
         <h1 className="h2">Thank you{name ? `, ${name}` : ""}</h1>
         <p className="lead-dark">Your enquiry is received. A consultant will contact you on WhatsApp within {s.response_time}.</p>
         <div className="actions">
-          <WhatsAppButton variant="gold" label="Chat on WhatsApp" message="Hi ASI Holidays, I just sent an enquiry on your website." />
+          <WhatsAppButton variant="gold" label="Chat on WhatsApp" message="Hi ASI Global Travel, I just sent an enquiry on your website." />
           <Link className="btn btn-outline" to="/packages">Browse packages</Link>
         </div>
         <div className="steps">

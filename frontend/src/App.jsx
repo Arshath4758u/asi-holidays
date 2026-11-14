@@ -26,6 +26,9 @@ import Offers from "./pages/Offers";
 import OfferDetail from "./pages/OfferDetail";
 import LeavePlanner from "./pages/LeavePlanner";
 import CostSimulator from "./pages/CostSimulator";
+import Destinations from "./pages/Destinations";
+import DestinationDetail from "./pages/DestinationDetail";
+import DestinationFinder from "./pages/DestinationFinder";
 
 function RouteEffects() {
   const { pathname, hash } = useLocation();
@@ -40,8 +43,9 @@ export default function App() {
   return (
     <>
       <RouteEffects />
+      <a className="skip-link" href="#main">Skip to content</a>
       <Header />
-      <main>
+      <main id="main" tabIndex="-1">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/packages" element={<Packages />} />
@@ -65,11 +69,14 @@ export default function App() {
           <Route path="/offers/:slug" element={<OfferDetail />} />
           <Route path="/leave-planner" element={<LeavePlanner />} />
           <Route path="/cost-simulator" element={<CostSimulator />} />
+          <Route path="/destinations" element={<Destinations />} />
+          <Route path="/destinations/:slug" element={<DestinationDetail />} />
+          <Route path="/find" element={<DestinationFinder />} />
           <Route path="*" element={<div className="wrap section"><p>Page not found. <Link className="link" to="/">Go home</Link></p></div>} />
         </Routes>
       </main>
       <Footer />
-      <WhatsAppButton variant="floating" label="WhatsApp us" message="Hi ASI Holidays, I have a question." />
+      <WhatsAppButton variant="floating" label="WhatsApp us" message="Hi ASI Global Travel, I have a question." />
     </>
   );
 }
