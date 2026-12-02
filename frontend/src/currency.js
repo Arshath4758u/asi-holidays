@@ -32,7 +32,7 @@ export function useCurrency() {
   return code;
 }
 
-// Active rates from the server (always includes INR).
+// All currencies from the server, each with has_rate true or false.
 export function useRates() {
   const [rates, setRates] = useState([]);
   useEffect(() => {
@@ -41,17 +41,36 @@ export function useRates() {
   return rates;
 }
 
-// Converts an INR amount to the chosen currency, e.g. "USD 540". Falls back to INR if no rate is set.
+const rateFor = (code, rates) =>
+  code === "INR" ? { code: "INR", per_inr: 1 } : (rates || []).find((r) => r.code === code && r.has_rate);
+
+const fmt = (n, code) => Math.round(n).toLocaleString(code === "INR" ? "en-IN" : "en-US");
+
+// Converts an amount from one currency to another, e.g. KWD 85 -> "USD 276".
+// If either currency has no rate set, the original amount is shown unchanged.
+export function formatAmount(amount, fromCode, toCode, rates) {
+  const n = Number(amount) || 0;
+  if (fromCode === toCode) return `${toCode} ${fmt(n, toCode)}`;
+  const from = rateFor(fromCode, rates);
+  const to = rateFor(toCode, rates);
+  if (!from || !to) return `${fromCode} ${fmt(n, fromCode)}`;
+  return `${toCode} ${fmt((n / from.per_inr) * to.per_inr, toCode)}`;
+}
+
+// Price of a package in the chosen currency. Tours priced "on request" show that instead.
+export function packagePrice(pkg, toCode, rates) {
+  if (pkg.price_on_request) return "Request a quote";
+  return formatAmount(pkg.price_from, pkg.price_currency || "INR", toCode, rates);
+}
+
+// Price from an INR amount (kept for older callers).
 export function formatPrice(inrAmount, code, rates) {
-  const amount = Number(inrAmount) || 0;
-  const rate = (rates || []).find((r) => r.code === code);
-  if (!rate || code === "INR") return `INR ${Math.round(amount).toLocaleString("en-IN")}`;
-  return `${code} ${Math.round(amount * rate.per_inr).toLocaleString("en-US")}`;
+  return formatAmount(inrAmount, "INR", code, rates);
 }
 
 // Converts an amount typed in the chosen currency back to INR (for searching).
 export function toInr(amount, code, rates) {
-  const rate = (rates || []).find((r) => r.code === code);
-  if (!rate || code === "INR" || !rate.per_inr) return amount;
+  const rate = rateFor(code, rates);
+  if (!rate || code === "INR") return amount;
   return amount / rate.per_inr;
 }

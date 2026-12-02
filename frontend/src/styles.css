@@ -252,3 +252,12 @@ select { font: inherit; padding: .6rem .7rem; border: 1px solid #cfc6b2; border-
   .finder-form .wide { grid-column: 1 / -1; }
   .finder-form .btn { width: auto; justify-self: start; }
 }
+
+/* Layout fix: centred content, no side gaps, no sideways scrolling */
+html, body { margin: 0; overflow-x: hidden; }
+.wrap { max-width: none; width: 100%; margin-left: auto; margin-right: auto; padding: 0 2rem; }
+.header-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .6rem 1rem; }
+.nav { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+.nav > a, .dest-trigger { white-space: normal; }
+.currency-select select { width: auto; min-width: 150px; max-width: 200px; }
+

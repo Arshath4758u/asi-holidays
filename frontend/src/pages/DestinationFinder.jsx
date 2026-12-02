@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { getFinder } from "../api";
 import { useDocumentTitle } from "../hooks";
-import { formatPrice, toInr, useCurrency, useRates } from "../currency";
+import { packagePrice, toInr, useCurrency, useRates } from "../currency";
 import { GROUP_ORDER, slugOf } from "../data/destinations";
 
 const EMPTY = { q: "", group: "", min_days: "", max_days: "", tour_type: "", departure: "", budget: "" };
@@ -110,8 +110,8 @@ export default function DestinationFinder() {
                 <article className="card" key={p.slug}>
                   <div className="card-body">
                     <h3 className="h3"><Link className="link" to={`/packages/${p.slug}`}>{p.title}</Link></h3>
-                    <p>{p.duration_days} days · from {formatPrice(p.price_from, code, rates)} per person</p>
-                    <p className="muted-light">{p.tour_type === "group" ? "Fixed group departure" : "Independent (FIT)"}{p.departure_cities && ` · Departs ${p.departure_cities}`}</p>
+                    <p>{p.duration_label || `${p.duration_days} days`} · {p.price_on_request ? "Price on request" : `from ${packagePrice(p, code, rates)} per person`}</p>
+                    <p className="muted-light">{p.tour_type === "group" ? "Fixed group departure" : "Independent (FIT)"}{p.departure_cities && ` · Available from ${p.departure_cities}`}</p>
                   </div>
                 </article>
               ))}

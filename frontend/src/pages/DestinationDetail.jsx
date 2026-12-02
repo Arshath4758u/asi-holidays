@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import WhatsAppButton from "../components/WhatsAppButton";
 import { getDestination } from "../api";
 import { useDocumentTitle } from "../hooks";
-import { formatPrice, useCurrency, useRates } from "../currency";
+import { packagePrice, useCurrency, useRates } from "../currency";
 
 export default function DestinationDetail() {
   const { slug } = useParams();
@@ -44,7 +44,7 @@ export default function DestinationDetail() {
           <div><dt>Time zone</dt><dd>{d.time_zone}</dd></div>
           <div><dt>Currency</dt><dd>{d.currency_note}</dd></div>
           <div><dt>Language</dt><dd>{d.language}</dd></div>
-          <div><dt>Departs from</dt><dd>{d.departure_cities}</dd></div>
+          <div><dt>Available from</dt><dd>{d.departure_cities}</dd></div>
         </dl>
 
         <h2 className="h3">Visa</h2>
@@ -59,10 +59,10 @@ export default function DestinationDetail() {
               <article className="card" key={p.slug}>
                 <div className="card-body">
                   <h3 className="h3"><Link className="link" to={`/packages/${p.slug}`}>{p.title}</Link></h3>
-                  <p>{p.duration_days} days · from {formatPrice(p.price_from, code, rates)} per person</p>
+                  <p>{p.duration_label || `${p.duration_days} days`} · {p.price_on_request ? "Price on request" : `from ${packagePrice(p, code, rates)} per person`}</p>
                   <p className="muted-light">
                     {p.tour_type === "group" ? "Fixed group departure" : "Independent (FIT)"}
-                    {p.departure_cities && ` · Departs ${p.departure_cities}`}
+                    {p.departure_cities && ` · Available from ${p.departure_cities}`}
                   </p>
                 </div>
               </article>

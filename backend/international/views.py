@@ -40,7 +40,10 @@ def _package(p):
         "slug": p.slug,
         "title": p.title,
         "duration_days": p.duration_days,
+        "duration_label": p.duration_label,
         "price_from": int(p.price_from),
+        "price_currency": p.price_currency,
+        "price_on_request": p.price_on_request,
         "summary": p.summary,
         "tour_type": p.tour_type,
         "departure_cities": p.departure_cities,
@@ -55,11 +58,19 @@ def _int(value):
 
 
 class CurrencyListView(APIView):
+    """All supported currencies. A currency converts prices only when it is active and has a rate."""
+
     def get(self, request):
-        rows = [{"code": "INR", "name": "Indian Rupee", "per_inr": 1, "rate_date": None}]
-        for r in CurrencyRate.objects.filter(is_active=True):
-            rows.append({"code": r.code, "name": r.name, "per_inr": float(r.per_inr),
-                         "rate_date": r.rate_date.isoformat()})
+        rows = [{"code": "INR", "name": "Indian Rupee", "per_inr": 1, "has_rate": True, "rate_date": None}]
+        for r in CurrencyRate.objects.all():
+            has_rate = bool(r.is_active and r.per_inr and r.per_inr > 0)
+            rows.append({
+                "code": r.code,
+                "name": r.name,
+                "per_inr": float(r.per_inr),
+                "has_rate": has_rate,
+                "rate_date": r.rate_date.isoformat() if has_rate else None,
+            })
         return Response(rows)
 
 

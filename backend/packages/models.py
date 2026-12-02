@@ -27,7 +27,12 @@ class Package(models.Model):
     departure_cities = models.CharField(max_length=200, blank=True,
                                         help_text="Comma separated, e.g. Trichy, Chennai, Bengaluru, Coimbatore")
     duration_days = models.PositiveSmallIntegerField()
-    price_from = models.DecimalField(max_digits=10, decimal_places=0, help_text="Per person, INR")
+    price_from = models.DecimalField(max_digits=10, decimal_places=0, help_text="Per person, in price_currency")
+    price_currency = models.CharField(max_length=3, default="INR", help_text="Currency of price_from, e.g. KWD or INR")
+    price_on_request = models.BooleanField(default=False, help_text="Show Request a Quote instead of a price")
+    duration_label = models.CharField(max_length=40, blank=True, help_text="e.g. 4 Days / 3 Nights")
+    highlights = models.TextField(blank=True, help_text="One highlight per line")
+    notes = models.TextField(blank=True, help_text="Important notes, one per line")
     summary = models.TextField(help_text="One-line highlight shown on cards")
     itinerary = models.TextField(blank=True, help_text="Day-wise plan, one day per line")
     inclusions = models.TextField(blank=True, help_text="One item per line")

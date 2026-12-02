@@ -5,7 +5,7 @@ import { useDocumentTitle } from "../hooks";
 import { DEPARTURE_CITIES, DESTINATIONS, GROUP_ORDER, slugOf } from "../data/destinations";
 
 export default function Destinations() {
-  useDocumentTitle("Destinations", "Fifteen destinations for independent and group travellers, departing from South India.");
+  useDocumentTitle("Destinations", "Fifteen destinations for independent and group travellers, available from several Indian cities.");
   const [group, setGroup] = useState("All");
   const shown = group === "All" ? DESTINATIONS : DESTINATIONS.filter((d) => d.group === group);
 
@@ -41,7 +41,7 @@ export default function Destinations() {
                 <h2 className="h3">{d.name}</h2>
                 <p><strong>{d.duration}</strong> (indicative)</p>
                 <p>{d.summary}</p>
-                <p className="muted-light dest-note">Departs from {DEPARTURE_CITIES}.</p>
+                <p className="muted-light dest-note">Available from {DEPARTURE_CITIES}.</p>
                 <p><Link className="link" to={`/destinations/${slugOf(d.name)}`}>View details</Link></p>
                 <WhatsAppButton
                   variant="outline"

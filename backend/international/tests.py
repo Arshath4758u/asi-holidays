@@ -22,13 +22,14 @@ class InternationalTests(TestCase):
         Package.objects.create(title="Hidden", slug="hidden", destination="Malaysia", region="international",
                                category="holiday", duration_days=5, price_from=1, summary="x", is_published=False)
 
-    def test_only_active_currencies_listed(self):
-        codes = [c["code"] for c in self.api.get("/api/currencies/").json()]
-        self.assertEqual(codes, ["INR", "USD"])
+    def test_currency_list_shows_which_rates_are_set(self):
+        rows = {c["code"]: c for c in self.api.get("/api/currencies/").json()}
+        self.assertTrue(rows["USD"]["has_rate"])
+        self.assertFalse(rows["GBP"]["has_rate"])
 
-    def test_fifteen_destinations_with_pending_defaults(self):
+    def test_all_destinations_listed_with_pending_defaults(self):
         rows = self.api.get("/api/destinations/").json()
-        self.assertEqual(len(rows), 15)
+        self.assertEqual(len(rows), 36)
         self.assertEqual(rows[0]["best_time"], "To be confirmed")
 
     def test_detail_shows_only_published_packages_and_guide(self):
@@ -53,5 +54,5 @@ class InternationalTests(TestCase):
 
     def test_finder_by_length(self):
         names = [d["name"] for d in self.api.get("/api/finder/", {"min_days": 8}).json()["destinations"]]
-        self.assertIn("Switzerland / Europe", names)
+        self.assertIn("Central Europe", names)
         self.assertNotIn("Malaysia", names)
