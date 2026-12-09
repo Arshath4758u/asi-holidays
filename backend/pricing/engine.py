@@ -46,6 +46,7 @@ def estimate(rule, package, adults=2, children=0, single_rooms=0, days=None, hot
 
     return {
         "package": package.slug,
+        "currency": package.price_currency,
         "days": days,
         "hotel": hotel,
         "per_adult": _round(per_adult),

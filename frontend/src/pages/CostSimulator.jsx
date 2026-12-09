@@ -1,14 +1,17 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getEstimate, getPackages } from "../api";
+import { formatAmount, useCurrency, useRates } from "../currency";
 import { useDocumentTitle } from "../hooks";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
   "October", "November", "December"];
 
-const inr = (n) => `INR ${Number(n).toLocaleString("en-IN")}`;
 
 export default function CostSimulator() {
+  const code = useCurrency();
+  const rates = useRates();
+  const money = (n) => formatAmount(n, result?.currency || "INR", code, rates);
   useDocumentTitle("Trip cost estimate", "See an indicative price for your trip.");
   const [packages, setPackages] = useState([]);
   const [form, setForm] = useState({ slug: "", days: "", hotel: "standard", month: "", adults: 2, children: 0, single_rooms: 0 });
@@ -85,13 +88,13 @@ export default function CostSimulator() {
 
         {result && (
           <div className="answer-box">
-            <h2 className="h3">Estimated total: {inr(result.total)}</h2>
+            <h2 className="h3">Estimated total: {money(result.total)}</h2>
             <ul>
-              <li>Per adult: {inr(result.per_adult)}</li>
-              <li>Adults: {inr(result.adult_total)}</li>
-              {result.children > 0 && <li>Children: {inr(result.child_total)}</li>}
-              {result.single_supplement_total > 0 && <li>Single room supplement: {inr(result.single_supplement_total)}</li>}
-              {result.group_discount_amount > 0 && <li>Group discount ({result.group_discount_percent}%): -{inr(result.group_discount_amount)}</li>}
+              <li>Per adult: {money(result.per_adult)}</li>
+              <li>Adults: {money(result.adult_total)}</li>
+              {result.children > 0 && <li>Children: {money(result.child_total)}</li>}
+              {result.single_supplement_total > 0 && <li>Single room supplement: {money(result.single_supplement_total)}</li>}
+              {result.group_discount_amount > 0 && <li>Group discount ({result.group_discount_percent}%): -{money(result.group_discount_amount)}</li>}
             </ul>
             {result.note && <p className="muted-light">{result.note}</p>}
             <p className="muted-light">{result.disclaimer}</p>

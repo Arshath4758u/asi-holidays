@@ -1,9 +1,12 @@
+import { formatAmount, useCurrency, useRates } from "../currency";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { createRoom, getPackages } from "../api";
 import { rupees, useDocumentTitle } from "../hooks";
 
 export default function RoomNew() {
+  const cur = useCurrency();
+  const rates = useRates();
   useDocumentTitle("Group trip room", "Share one link. Family and friends vote and see the cost per person.");
   const navigate = useNavigate();
   const [packages, setPackages] = useState([]);
@@ -44,7 +47,7 @@ export default function RoomNew() {
             {packages.map((p) => (
               <label key={p.slug} className="check">
                 <input type="checkbox" checked={picked.includes(p.slug)} onChange={() => toggle(p.slug)} />
-                <span>{p.title} · {p.duration_days} days · from ₹{rupees(p.price_from)}</span>
+                <span>{p.title} · {p.duration_days} days · {p.price_on_request ? "price on request" : `from ${formatAmount(p.price_from, p.price_currency, cur, rates)}`}</span>
               </label>
             ))}
             {packages.length === 0 && <p>No packages yet.</p>}

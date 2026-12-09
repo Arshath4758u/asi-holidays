@@ -7,6 +7,7 @@ from rest_framework.views import APIView
 from packages.destinations import DEPARTURE_CITIES, DESTINATIONS
 from packages.models import Package
 
+from .facts import FACTS
 from .models import CurrencyRate, DestinationGuide
 
 
@@ -86,12 +87,15 @@ class DestinationDetailView(APIView):
         if d is None:
             return Response({"detail": "Not found."}, status=status.HTTP_404_NOT_FOUND)
         guide = _guides().get(d["name"])
+        best, zone, currency, language = FACTS.get(d["name"], ("", "", "", ""))
         data = _summary(d, guide)
+        if not data["best_time"] or data["best_time"] == "To be confirmed":
+            data["best_time"] = guide.best_time if guide and guide.best_time else (best or "To be confirmed")
         data.update({
             "overview": (guide.overview if guide and guide.overview else d["summary"]),
-            "time_zone": _or_pending(guide.time_zone if guide else ""),
-            "currency_note": _or_pending(guide.currency_note if guide else ""),
-            "language": _or_pending(guide.language if guide else ""),
+            "time_zone": (guide.time_zone if guide and guide.time_zone else (zone or "To be confirmed")),
+            "currency_note": (guide.currency_note if guide and guide.currency_note else (currency or "To be confirmed")),
+            "language": (guide.language if guide and guide.language else (language or "To be confirmed")),
             "visa_note": (guide.visa_note if guide and guide.visa_note
                           else "Visa requirements are confirmed before you book."),
         })

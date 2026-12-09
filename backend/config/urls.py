@@ -23,6 +23,7 @@ urlpatterns = [
     path("api/", include("leave.urls")),
     path("api/", include("pricing.urls")),
     path("api/", include("international.urls")),
+    path("api/", include("accounts.urls")),
     path("sitemap.xml", sitemap_xml),
     path("robots.txt", robots_txt),
 ]

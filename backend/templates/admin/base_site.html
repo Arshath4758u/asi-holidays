@@ -1,0 +1,31 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block extrastyle %}{{ block.super }}
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap");
+  :root { --navy: #0b1b44; --gold: #f2a51a; --cream: #faf5ec; --line: #e9e1cf; --ink: #1a2447; --muted: #5a6486; }
+  body, #container { background: var(--cream); color: var(--ink); font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #header { background: var(--navy); color: #fff; }
+  #header a:link, #header a:visited, #site-name a { color: #fff; }
+  #site-name a { font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: 1.2rem; }
+  #user-tools, #user-tools a { color: #fff; }
+  #content h1, #content-main h1 { font-family: "Playfair Display", Georgia, serif; color: var(--navy); }
+  .module { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .module h2, .module caption, .module h3 { background: var(--navy); color: #fff; font-family: "Plus Jakarta Sans", sans-serif; }
+  .module th, .module td, .module tr { border-color: var(--line); }
+  a:link, a:visited { color: var(--navy); }
+  .button, input[type=submit], input[type=button], .submit-row input, a.button { background: var(--gold); color: var(--navy); border: 0; border-radius: 10px; font-weight: 700; padding: 8px 14px; }
+  .button:hover, input[type=submit]:hover { background: #e09510; }
+  .submit-row { background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+  .submit-row a.deletelink { color: #b3261e; }
+  input[type=text], input[type=number], input[type=email], input[type=date], textarea, select { border: 1px solid #cfc6b2; border-radius: 8px; }
+  #changelist-filter h2 { background: var(--navy); color: #fff; }
+  .object-tools a:link, .object-tools a:visited { background: var(--gold); color: var(--navy); border-radius: 10px; font-weight: 700; }
+  .object-tools a:hover { background: #e09510; }
+  .paginator { background: #fff; }
+  .breadcrumbs { background: transparent; color: var(--muted); }
+</style>
+{% endblock %}
+{% block branding %}
+<h1 id="site-name"><a href="{% url 'admin:index' %}">ASI Global Travel · Staff</a></h1>
+{% endblock %}

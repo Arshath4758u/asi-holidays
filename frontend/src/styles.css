@@ -261,3 +261,9 @@ html, body { margin: 0; overflow-x: hidden; }
 .nav > a, .dest-trigger { white-space: normal; }
 .currency-select select { width: auto; min-width: 150px; max-width: 200px; }
 
+
+/* Footer: four columns on wide screens */
+@media (min-width: 861px) {
+  .footer-grid { grid-template-columns: 1fr 1fr 1.2fr 1fr; gap: 2rem; }
+}
+.footer-sub { margin-top: 1.25rem; }

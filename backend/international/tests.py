@@ -40,7 +40,7 @@ class InternationalTests(TestCase):
 
     def test_unpublished_guide_is_hidden(self):
         DestinationGuide.objects.create(name="Malaysia", best_time="Secret", is_published=False)
-        self.assertEqual(self.api.get("/api/destinations/malaysia/").json()["best_time"], "To be confirmed")
+        self.assertNotEqual(self.api.get("/api/destinations/malaysia/").json()["best_time"], "Secret")
 
     def test_unknown_destination_404(self):
         self.assertEqual(self.api.get("/api/destinations/atlantis/").status_code, 404)

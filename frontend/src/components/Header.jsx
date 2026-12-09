@@ -12,6 +12,7 @@ const LINKS = [
   ["Group tours", "/packages?category=group"],
   ["Plan with AI", "/plan"],
   ["Contact", "/contact"],
+  ["My account", "/account"],
 ];
 
 export default function Header() {

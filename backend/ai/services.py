@@ -74,16 +74,59 @@ def run_background(fn, *args):
         _safe(fn, *args)
 
 
+TRIP_SYNONYMS = {  # everyday words -> the tags used in package moods, categories and food/family flags
+    "relaxing": "relax", "relaxed": "relax", "calm": "relax", "peaceful": "relax", "beach": "relax", "beaches": "relax",
+    "resort": "relax", "unwind": "relax", "island": "relax", "islands": "relax", "rest": "relax",
+    "trek": "adventure", "trekking": "adventure", "safari": "adventure", "thrill": "adventure", "adventurous": "adventure",
+    "hiking": "adventure", "wildlife": "adventure", "mountain": "adventure", "mountains": "adventure", "snow": "adventure",
+    "parents": "seniors", "elders": "seniors", "grandparents": "seniors", "senior": "seniors", "old": "seniors",
+    "children": "kids", "kid": "kids", "child": "kids", "baby": "kids", "kids": "kids",
+    "family": "family", "families": "family", "kids'": "family",
+    "friends": "group", "friend": "group", "group": "group", "groups": "group", "colleagues": "group",
+    "office": "corporate", "team": "corporate", "company": "corporate", "corporate": "corporate",
+    "couple": "honeymoon", "couples": "honeymoon", "honeymoon": "honeymoon", "romantic": "honeymoon",
+    "wedding": "honeymoon", "anniversary": "honeymoon",
+    "heritage": "culture", "history": "culture", "historical": "culture", "food": "culture", "temple": "culture",
+    "temples": "culture", "culture": "culture", "cultural": "culture", "religious": "culture", "umrah": "culture",
+    "pilgrimage": "culture", "city": "culture", "shopping": "culture", "sightseeing": "culture",
+    "veg": "vegetarian", "vegetarian": "vegetarian", "jain": "jain", "halal": "halal",
+}
+
+
+def inr_price(p):
+    """Price per person in rupees, or None when it cannot be known (no rate set, or price on request)."""
+    if p.price_on_request:
+        return None
+    if p.price_currency == "INR":
+        return int(p.price_from)
+    from international.models import CurrencyRate
+    rate = CurrencyRate.objects.filter(code=p.price_currency, is_active=True).first()
+    if not rate or not rate.per_inr or float(rate.per_inr) <= 0:
+        return None
+    return int(float(p.price_from) / float(rate.per_inr))
+
+
 def catalogue():
     items = []
-    for p in Package.objects.filter(is_published=True)[:60]:
+    for p in Package.objects.filter(is_published=True)[:120]:
+        text = " ".join([p.title, p.destination, p.summary, p.duration_label, p.highlights, p.itinerary,
+                         p.inclusions, p.moods, p.get_category_display(), p.get_tour_type_display()])
         items.append({
-            "slug": p.slug, "title": p.title, "destination": p.destination, "region": p.region, "type": p.category,
-            "days": p.duration_days, "price_from_inr": int(p.price_from), "summary": p.summary, "moods": p.moods,
+            "slug": p.slug, "title": p.title, "destination": p.destination, "region": p.region,
+            "type": p.category, "days": p.duration_days, "duration_label": p.duration_label,
+            "price_from_inr": inr_price(p), "price_on_request": p.price_on_request,
+            "summary": p.summary, "moods": p.moods,
+            "text": " ".join(text.split())[:800],
             "food": [n for n, f in (("vegetarian", p.suits_vegetarian), ("jain", p.suits_jain), ("halal", p.suits_halal)) if f],
             "good_for": [n for n, f in (("kids", p.suits_kids), ("seniors", p.suits_seniors)) if f],
         })
     return items
+
+
+def query_words(query):
+    """Words from the visitor's request, with everyday words mapped to package tags."""
+    words = [w for w in re.findall(r"[a-z]+", query.lower()) if w not in STOP and len(w) > 2]
+    return list(dict.fromkeys(words + [TRIP_SYNONYMS[w] for w in words if w in TRIP_SYNONYMS]))
 
 
 def _dump(obj):
@@ -145,19 +188,42 @@ def process_enquiry(pk):
 
 
 # ---------------------------------------------------------------- trip planner
-STOP = {"for", "the", "and", "with", "from", "trip", "days", "day", "in", "of", "a", "an", "to", "on", "at", "by", "my", "we", "our", "need", "want", "looking", "near"}
+STOP = {"holiday", "holidays", "tour", "tours", "trip", "package", "packages", "for", "the", "and", "with", "from", "trip", "days", "day", "in", "of", "a", "an", "to", "on", "at", "by", "my", "we", "our", "need", "want", "looking", "near"}
+
+
+DURATION_RX = re.compile(r"(\d{1,2})\s*(?:days?|nights?|d)\b", re.I)
+
+
+def wanted_days(query):
+    m = DURATION_RX.search(query)
+    return int(m.group(1)) if m else None
 
 
 def keyword_match(query, cat):
-    words = [w for w in re.findall(r"[a-z]+", query.lower()) if w not in STOP and len(w) > 2]
+    words = query_words(query)
+    wanted = wanted_days(query)
     scored = []
     for c in cat:
-        hay = " ".join([c["title"], c["destination"], c["summary"], c["region"], c["type"], c["moods"], *c["food"], *c["good_for"]]).lower()
+        hay = (c["text"] + " " + c["moods"] + " " + " ".join(c["food"] + c["good_for"])).lower()
         hits = [w for w in words if w in hay]
-        if hits:
-            scored.append((len(hits), c["slug"], "Matches your request: " + ", ".join(hits)))
+        gap = abs(c["days"] - wanted) if wanted and c["days"] else None
+        if not hits and gap is None:
+            continue
+        score = len(hits) * 10 - (gap or 0)
+        scored.append((score, c, hits, gap))
     scored.sort(key=lambda x: -x[0])
-    return [(slug, reason) for _, slug, reason in scored[:3]]
+    out = []
+    for _, c, hits, gap in scored[:3]:
+        parts = []
+        if hits:
+            parts.append("Matches your request: " + ", ".join(hits[:6]))
+        if gap is not None:
+            if gap <= 1:
+                parts.append(f"about {wanted} days")
+            else:
+                parts.append(f"closest length to {wanted} days is {c['days']} days")
+        out.append((c["slug"], "; ".join(parts)))
+    return out
 
 
 def plan_trip(query, request=None):

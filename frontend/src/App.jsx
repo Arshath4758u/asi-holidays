@@ -29,6 +29,7 @@ import CostSimulator from "./pages/CostSimulator";
 import Destinations from "./pages/Destinations";
 import DestinationDetail from "./pages/DestinationDetail";
 import DestinationFinder from "./pages/DestinationFinder";
+import Account from "./pages/Account";
 
 function RouteEffects() {
   const { pathname, hash } = useLocation();
@@ -72,6 +73,7 @@ export default function App() {
           <Route path="/destinations" element={<Destinations />} />
           <Route path="/destinations/:slug" element={<DestinationDetail />} />
           <Route path="/find" element={<DestinationFinder />} />
+          <Route path="/account" element={<Account />} />
           <Route path="*" element={<div className="wrap section"><p>Page not found. <Link className="link" to="/">Go home</Link></p></div>} />
         </Routes>
       </main>

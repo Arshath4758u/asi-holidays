@@ -10,7 +10,7 @@ from packages.models import Package
 from packages.serializers import PackageListSerializer
 
 from . import client
-from .services import RULES, STOP, _dump, catalogue
+from .services import RULES, STOP, TRIP_SYNONYMS, _dump, catalogue
 
 logger = logging.getLogger(__name__)
 
@@ -23,13 +23,7 @@ Return JSON with:
 Do not decide anything about budget. Return an empty matches list if nothing fits."""
 
 EXTRA_STOP = {"something", "somewhere", "holiday", "holidays", "kind", "like", "place", "places"}
-SYNONYMS = {  # feelings -> the words used in package moods and tags
-    "relaxing": "relax", "relaxed": "relax", "calm": "relax", "peaceful": "relax", "beach": "relax", "resort": "relax", "unwind": "relax",
-    "trek": "adventure", "trekking": "adventure", "safari": "adventure", "thrill": "adventure", "adventurous": "adventure", "hiking": "adventure",
-    "parents": "seniors", "elders": "seniors", "grandparents": "seniors", "senior": "seniors",
-    "children": "kids", "kid": "kids", "child": "kids",
-    "heritage": "culture", "history": "culture", "food": "culture", "temple": "culture", "temples": "culture",
-}
+SYNONYMS = TRIP_SYNONYMS
 
 
 def inr(n):
@@ -56,7 +50,7 @@ def keyword_rank(query, cat):
     words = _words(query)
     scored = []
     for c in cat:
-        hay = " ".join([c["title"], c["destination"], c["summary"], c["region"], c["type"], c["moods"], *c["food"], *c["good_for"]]).lower()
+        hay = (c["text"] + " " + c["moods"] + " " + " ".join(c["food"] + c["good_for"])).lower()
         hits = [w for w in words if w in hay]
         if hits:
             scored.append((len(hits), c["slug"], hits))
@@ -69,7 +63,8 @@ def search(query, budget, request=None):
     query = (query or "").strip()[:300]
     cat = catalogue()
     info = {c["slug"]: c for c in cat}
-    price = {s: c["price_from_inr"] for s, c in info.items()}
+    UNKNOWN = 10 ** 12  # tours without a known rupee price never match a budget
+    price = {s: (c["price_from_inr"] if c["price_from_inr"] is not None else UNKNOWN) for s, c in info.items()}
     picks, intro, ai_ok = [], "", False
 
     if query and cat:
@@ -98,8 +93,9 @@ def search(query, budget, request=None):
                 taken = {p[0] for p in picks}
                 alternatives = [(s, f"Within your budget at {inr(price[s])} per person")
                                 for s in sorted((s for s in info if ok(s) and s not in taken), key=lambda s: -price[s])[:3]]
-                lowest = inr(min(price[s] for s, _ in picks))
-                note = (f"The packages that match start at {lowest} per person, above your budget of {inr(budget)}. "
+                known = [price[s] for s, _ in picks if price[s] < UNKNOWN]
+                lowest = inr(min(known)) if known else ""
+                note = ((f"The packages that match start at {lowest} per person, above your budget of {inr(budget)}. " if known else "We cannot compare these prices with your budget until their currency rate is set. ")
                         + ("Here are options within your budget. Ask a consultant about off-season dates that may lower the price."
                            if alternatives else "Tell a consultant your plan; they may be able to build a cheaper itinerary."))
         else:
@@ -110,8 +106,8 @@ def search(query, budget, request=None):
                     intro = intro or "We could not match your words exactly, but these packages fit your budget."
             elif info:
                 tight = True
-                alternatives = [(s, f"Our lowest price: {inr(price[s])} per person") for s in sorted(info, key=lambda s: price[s])[:3]]
-                note = (f"Our packages start at {inr(min(price.values()))} per person, above your budget of {inr(budget)}. "
+                alternatives = [(s, f"Our lowest price: {inr(price[s])} per person") for s in sorted(info, key=lambda s: price[s]) if price[s] < UNKNOWN][:3]
+                note = (f"Our packages start at {inr(min(v for v in price.values() if v < UNKNOWN))} per person, above your budget of {inr(budget)}. "
                         "Tell a consultant your plan; they may be able to build a cheaper itinerary.")
         budget_info = {"amount": budget, "tight": tight, "note": note, "alternatives": alternatives}
 

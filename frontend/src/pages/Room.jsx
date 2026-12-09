@@ -1,3 +1,4 @@
+import { formatAmount, useCurrency, useRates } from "../currency";
 import { useCallback, useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { getRoom, voteRoom } from "../api";
@@ -14,6 +15,8 @@ function store(key, make) {
 const newToken = () => (window.crypto?.randomUUID ? crypto.randomUUID() : `t${Date.now()}${Math.random().toString(36).slice(2)}`);
 
 export default function Room() {
+  const cur = useCurrency();
+  const rates = useRates();
   const { code } = useParams();
   const [room, setRoom] = useState(null);
   const [missing, setMissing] = useState(false);
@@ -64,7 +67,7 @@ export default function Room() {
               {o.package.image ? <img src={o.package.image} alt={o.package.title} /> : <div className="ph">Photo coming soon</div>}
               <div className="card-body">
                 <h3>{o.package.title}</h3>
-                <p className="meta">₹{rupees(o.per_person)} per person · {o.votes} {o.votes === 1 ? "vote" : "votes"}</p>
+                <p className="meta">{formatAmount(o.per_person, o.currency, cur, rates)} per person · {o.votes} {o.votes === 1 ? "vote" : "votes"}</p>
                 <div className="progress"><span style={{ width: `${totalVotes ? (o.votes / totalVotes) * 100 : 0}%` }} /></div>
                 {o.voters.length > 0 && <p className="fine">{o.voters.join(", ")}</p>}
               </div>
@@ -79,7 +82,7 @@ export default function Room() {
         {leader && totalVotes > 0 && (
           <div className="side-card static">
             <h3>Total for {room.travellers} travellers</h3>
-            <p>{leader.package.title}: ₹{rupees(leader.total)} · ₹{rupees(leader.per_person)} per person (indicative). Final quote confirmed by a consultant.</p>
+            <p>{leader.package.title}: {formatAmount(leader.total, leader.currency, cur, rates)} · {formatAmount(leader.per_person, leader.currency, cur, rates)} per person (indicative). Final quote confirmed by a consultant.</p>
             <WhatsAppButton variant="outline" label="Get a checked quote on WhatsApp" message={`Hi ASI Global Travel, our group (${room.travellers} travellers) is leaning towards "${leader.package.title}". Room: ${link}`} />
           </div>
         )}

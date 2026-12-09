@@ -17,17 +17,31 @@ class QuizView(APIView):
         return Response({"questions": quiz.QUESTIONS})
 
 
+def _rank_for_mood(mood):
+    """Score every published tour against the mood: tag match, family suitability, featured, then cheapest first."""
+    scored = []
+    for p in Package.objects.filter(is_published=True)[:200]:
+        tags = {x.strip() for x in p.moods.split(",") if x.strip()}
+        score = 0
+        if mood in tags:
+            score += 3
+        if mood == "family" and (p.suits_kids or p.category == "family"):
+            score += 2
+        if p.is_featured:
+            score += 1
+        if score:
+            scored.append((score, int(p.price_from) if not p.price_on_request else 10 ** 9, p))
+    scored.sort(key=lambda x: (-x[0], x[1]))
+    return [p for _, _, p in scored[:3]]
+
+
 class QuizResultView(APIView):
     def post(self, request):
         answers = request.data.get("answers")
         if not isinstance(answers, list) or not 1 <= len(answers) <= len(quiz.QUESTIONS) or any(a not in quiz.MOODS for a in answers):
             return Response({"answers": ["Send 1 to 5 valid answers."]}, status=status.HTTP_400_BAD_REQUEST)
         mood = quiz.score(answers)
-        qs = Package.objects.filter(is_published=True)
-        matches = qs.filter(moods__icontains=mood)
-        if mood == "family":
-            matches = qs.filter(Q(moods__icontains="family") | Q(suits_kids=True) | Q(category="family"))
-        picks = list(matches[:3]) or list(qs.filter(is_featured=True)[:3])
+        picks = _rank_for_mood(mood) or list(Package.objects.filter(is_published=True)[:3])
         return Response({
             "mood": {"key": mood, **quiz.MOODS[mood]},
             "packages": PackageListSerializer(picks, many=True, context={"request": request}).data,
@@ -48,6 +62,7 @@ def room_payload(room, request):
             },
             "votes": len(voters), "voters": voters,
             "per_person": int(p.price_from), "total": int(p.price_from) * room.travellers,
+            "currency": p.price_currency, "price_on_request": p.price_on_request,
         })
     people = sorted({v.voter_name for v in room.room_votes.all()})
     return {"code": room.code, "title": room.title, "travellers": room.travellers, "options": options, "people": people}

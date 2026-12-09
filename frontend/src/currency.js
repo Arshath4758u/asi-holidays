@@ -60,7 +60,10 @@ export function formatAmount(amount, fromCode, toCode, rates) {
 // Price of a package in the chosen currency. Tours priced "on request" show that instead.
 export function packagePrice(pkg, toCode, rates) {
   if (pkg.price_on_request) return "Request a quote";
-  return formatAmount(pkg.price_from, pkg.price_currency || "INR", toCode, rates);
+  const from = pkg.price_currency || "INR";
+  const shown = formatAmount(pkg.price_from, from, toCode, rates);
+  if (from === toCode || shown.startsWith(`${from} `)) return shown; // same currency, or no rate: show as stated
+  return `${shown} (${formatAmount(pkg.price_from, from, from, rates)})`; // converted, original kept beside it
 }
 
 // Price from an INR amount (kept for older callers).

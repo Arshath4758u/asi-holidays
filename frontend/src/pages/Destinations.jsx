@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import WhatsAppButton from "../components/WhatsAppButton";
 import { useDocumentTitle } from "../hooks";
 import { DEPARTURE_CITIES, DESTINATIONS, GROUP_ORDER, slugOf } from "../data/destinations";
 
@@ -42,12 +41,7 @@ export default function Destinations() {
                 <p><strong>{d.duration}</strong> (indicative)</p>
                 <p>{d.summary}</p>
                 <p className="muted-light dest-note">Available from {DEPARTURE_CITIES}.</p>
-                <p><Link className="link" to={`/destinations/${slugOf(d.name)}`}>View details</Link></p>
-                <WhatsAppButton
-                  variant="outline"
-                  label="Enquire on WhatsApp"
-                  message={`Hi ASI Global Travel, I'm interested in a ${d.name} holiday (${d.duration}). Please share the options.`}
-                />
+                <Link className="btn btn-gold btn-block" to={`/destinations/${slugOf(d.name)}`}>View details</Link>
               </div>
             </article>
           ))}

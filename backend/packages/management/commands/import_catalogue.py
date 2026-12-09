@@ -6,6 +6,7 @@ from django.core.management.base import BaseCommand
 from content.models import PolicyPage
 from packages.destinations import DEPARTURE_CITIES
 from packages.models import Package
+from packages.tagging import tags_for
 
 DATA = Path(__file__).resolve().parents[2] / "data" / "catalogue.json"
 
@@ -20,6 +21,15 @@ INDIAN_TERMS = """Standard terms and conditions (placeholder, to be replaced wit
 3. International airfare, visas, travel insurance, tourism taxes, entrance fees and personal expenses are not included unless stated in the inclusions.
 4. Refunds for unused services are subject to the cancellation policy and the terms of the airline, hotel and other suppliers.
 5. Any dispute is subject to the laws of India and the jurisdiction of the competent courts in India."""
+
+
+# Mid-market rate from the converter screenshot: 1 KWD = 299.18 INR. Change it if the client gives other rates.
+KWD_TO_INR = 299.18
+
+
+def _inr(kd):
+    """Catalogue prices are in KD. Packages store rupees, rounded to the nearest 100."""
+    return int(round((kd or 0) * KWD_TO_INR / 100.0) * 100)
 
 
 def _text(lines):
@@ -41,13 +51,12 @@ class Command(BaseCommand):
                     title=t["title"],
                     destination=t["destination"],
                     region=t["region"],
-                    category=Package.Category.HOLIDAY,
                     tour_type=t["tour_type"],
                     departure_cities=DEPARTURE_CITIES,
                     duration_days=t["duration_days"],
                     duration_label=t["duration_label"],
-                    price_from=t["price_kd"] or 0,
-                    price_currency="KWD",
+                    price_from=_inr(t["price_kd"]),
+                    price_currency="INR",
                     price_on_request=t["price_on_request"],
                     summary=t["summary"],
                     highlights=_text(t["highlights"]),
@@ -57,6 +66,7 @@ class Command(BaseCommand):
                     notes=_text(t["notes"]),
                     is_published=True,
                     is_featured=t["key"] in FEATURED_KEYS,
+                    **tags_for(t),
                 ),
             )
         unpublished = Package.objects.filter(is_published=True).exclude(slug__in=keep).update(is_published=False)

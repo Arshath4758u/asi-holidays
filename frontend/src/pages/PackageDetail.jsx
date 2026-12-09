@@ -5,6 +5,7 @@ import { useDocumentTitle } from "../hooks";
 import { packagePrice, useCurrency, useRates } from "../currency";
 import EnquiryForm from "../components/EnquiryForm";
 import WhatsAppButton from "../components/WhatsAppButton";
+import SaveTrip from "../components/SaveTrip";
 
 // Itinerary lines are stored as "Label||text" (for example "Day 1 – Arrival||Arrive at ...").
 const splitDay = (line) => {
@@ -46,6 +47,7 @@ export default function PackageDetail() {
       <div className="wrap">
         <p className="crumbs"><Link to="/">Home</Link> / <Link to={`/packages?region=${pkg.region}`}>{pkg.region_label} holidays</Link> / {pkg.title}</p>
         <h1 className="h2">{pkg.title}</h1>
+        <p><SaveTrip slug={pkg.slug} /></p>
         <p className="meta big">{timing} · {priceLine}</p>
         {pkg.departure_cities && <p className="muted-light">Available from {pkg.departure_cities}</p>}
         <div className="layout-detail">

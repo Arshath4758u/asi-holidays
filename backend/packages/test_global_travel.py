@@ -22,8 +22,8 @@ class CatalogueImportTests(TestCase):
         self.assertEqual(Package.objects.filter(is_published=True).count(), 47)
         self.assertEqual(Package.objects.filter(price_on_request=True).count(), 8)
         dubai = Package.objects.get(slug__startswith="tour-1-")
-        self.assertEqual(dubai.price_from, 85)
-        self.assertEqual(dubai.price_currency, "KWD")
+        self.assertEqual(dubai.price_from, 25400)
+        self.assertEqual(dubai.price_currency, "INR")
         self.assertIn("Day 1", dubai.itinerary)
 
     def test_import_unpublishes_old_packages_and_sets_indian_terms(self):
