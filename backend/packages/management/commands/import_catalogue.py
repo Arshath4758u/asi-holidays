@@ -14,13 +14,23 @@ DATA = Path(__file__).resolve().parents[2] / "data" / "catalogue.json"
 FEATURED_KEYS = {"1", "6", "32"}
 
 # Placeholder Indian terms. Replace with the client's final wording before going live.
-INDIAN_TERMS = """Standard terms and conditions (placeholder, to be replaced with the final wording supplied by ASI Global Travel).
+INDIAN_TERMS = """TERMS & CONDITIONS
 
-1. Prices are per person on a twin-sharing basis unless stated otherwise, and are subject to availability at the time of booking.
-2. Hotel rates may change due to holidays, events, peak seasons and availability. Changes in hotel category or travel during peak periods may involve additional costs.
-3. International airfare, visas, travel insurance, tourism taxes, entrance fees and personal expenses are not included unless stated in the inclusions.
-4. Refunds for unused services are subject to the cancellation policy and the terms of the airline, hotel and other suppliers.
-5. Any dispute is subject to the laws of India and the jurisdiction of the competent courts in India."""
+Hotel Rate Fluctuations: Hotel rates may vary at any time of the year due to several factors, including holiday weekends, conventions, festivals, special events, blackout dates, weather conditions, and seasonal demand.
+
+Package Pricing: The quoted price is on a per-person basis, based on twin-sharing accommodation, and is subject to availability at the time of booking.
+
+Hotel Changes & Peak Periods: Any hotel changes or travel during peak periods will involve additional costs.
+
+Alternative Arrangements: Travel Club Holidays reserves the right to provide alternative hotel accommodation and transfers of an equivalent or higher standard, subject to availability.
+
+Wi-Fi: Wi-Fi availability is at the discretion of the hotel. If additional charges apply, the guest must pay directly to the hotel.
+
+Hotel Incidentals: Guests may be required to provide a credit card or cash deposit at the hotel towards incidental expenses. No charges will be levied unless guests use services not included in the package. Any incidental expenses must be settled directly by the guest with the hotel.
+
+Unused Services: No refunds, either in part or in full, will be provided for any unused services included in the package, such as ground transportation, meals, accommodation or sightseeing tours.
+
+Governing Law & Jurisdiction: Any complaints, disputes or claims arising from this package or the services provided by Travel Club Holidays shall be handled in accordance with the applicable laws of the State of Kuwait and shall be subject to the jurisdiction of the competent courts of Kuwait."""
 
 
 # Mid-market rate from the converter screenshot: 1 KWD = 299.18 INR. Change it if the client gives other rates.
@@ -71,5 +81,6 @@ class Command(BaseCommand):
             )
         unpublished = Package.objects.filter(is_published=True).exclude(slug__in=keep).update(is_published=False)
         PolicyPage.objects.update_or_create(slug="terms", defaults={"body": INDIAN_TERMS})
+        PolicyPage.objects.filter(slug__in=["privacy", "cancellation"]).delete()
         self.stdout.write(f"{len(keep)} tours published. {unpublished} old package(s) unpublished. "
                           f"Indian terms set (placeholder).")
