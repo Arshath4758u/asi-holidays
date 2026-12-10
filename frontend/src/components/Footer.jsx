@@ -29,8 +29,7 @@ export default function Footer() {
           <p><Link to="/find">Search by length and budget</Link></p>
           <p><Link to="/cost-simulator">Estimate a trip cost</Link></p>
           <p><Link to="/rooms/new">Plan a group trip</Link></p>
-          <p><Link to="/check-my-quote">Check another agency's quote</Link></p>
-          <p><Link to="/leave-planner">Plan a long weekend</Link></p>
+          <p><Link to="/leave-planner">Plan a long weekend with your leave days</Link></p>
           <p><Link to="/faq">Questions and answers</Link></p>
         </div>
 

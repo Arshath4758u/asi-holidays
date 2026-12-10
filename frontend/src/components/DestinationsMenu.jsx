@@ -84,7 +84,7 @@ export default function DestinationsMenu({ onNavigate }) {
                 {group.items.map((place) => (
                   <li key={`${group.title}-${place}`}>
                     <Link
-                      to={`/destinations#${slugOf(place)}`}
+                      to={`/destinations/${slugOf(place)}`}
                       onClick={() => {
                         cancelClose();
                         setOpen(false);

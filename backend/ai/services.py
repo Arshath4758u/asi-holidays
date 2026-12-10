@@ -188,7 +188,7 @@ def process_enquiry(pk):
 
 
 # ---------------------------------------------------------------- trip planner
-STOP = {"holiday", "holidays", "tour", "tours", "trip", "package", "packages", "for", "the", "and", "with", "from", "trip", "days", "day", "in", "of", "a", "an", "to", "on", "at", "by", "my", "we", "our", "need", "want", "looking", "near"}
+STOP = {"holiday", "holidays", "tour", "tours", "trip", "package", "packages", "long", "weekend", "near", "want", "looking", "need", "some", "good", "best", "nice", "for", "the", "and", "with", "from", "trip", "days", "day", "in", "of", "a", "an", "to", "on", "at", "by", "my", "we", "our", "need", "want", "looking", "near"}
 
 
 DURATION_RX = re.compile(r"(\d{1,2})\s*(?:days?|nights?|d)\b", re.I)

@@ -23,7 +23,7 @@ export default function Faq() {
     <section className="section">
       <div className="wrap narrow">
         <h1 className="h2">Questions</h1>
-        <p className="lead-dark">Ask a question about your trip. Answers come from our approved policy text.</p>
+        <p className="lead-dark">Ask about bookings, payments, cancellations or anything else. Answers come only from our approved policy text. If we do not have an answer, a consultant replies on WhatsApp.</p>
         <div className="side-card">
           <form className="form" onSubmit={ask}>
             <label>Your question

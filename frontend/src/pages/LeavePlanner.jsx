@@ -43,7 +43,7 @@ export default function LeavePlanner() {
     <section className="section">
       <div className="wrap">
         <h1 className="h2">Plan a long weekend</h1>
-        <p className="lead-dark">Tell us how many leave days you have. We find the longest breaks that fit, including weekends and public holidays.</p>
+        <p className="lead-dark">Enter the leave days you can take. We check every month of the year and show the longest breaks you can make, counting weekends and public holidays, with the holidays named for each break.</p>
 
         <div className="side-card narrow">
           <form className="form" onSubmit={onSubmit}>

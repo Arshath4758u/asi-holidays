@@ -36,7 +36,7 @@ export default function RoomNew() {
     <section className="section">
       <div className="wrap narrow">
         <h1 className="h2">Plan together</h1>
-        <p className="lead-dark">Pick 2 to 5 packages. Share one link so family and friends can vote and see the cost per person.</p>
+        <p className="lead-dark">Each person in your group votes for the trips they like. Pick 2 to 5 options, share one link, and everyone sees the cost per person for each option. The group decides together without long chats.</p>
         <form className="form" onSubmit={submit}>
           <div className="row">
             <label>Trip name<input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. Diwali holiday" maxLength={80} />{err("title")}</label>
