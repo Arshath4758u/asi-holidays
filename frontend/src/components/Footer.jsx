@@ -42,7 +42,6 @@ export default function Footer() {
           <p><Link to="/account">My account</Link></p>
           <h4 className="footer-sub">Policies</h4>
           <p><Link to="/policies#terms">Terms and conditions</Link></p>
-          <p><Link to="/unsubscribe">Stop messages</Link></p>
           <p><a href="/admin/">Staff login</a></p>
         </div>
       </div>

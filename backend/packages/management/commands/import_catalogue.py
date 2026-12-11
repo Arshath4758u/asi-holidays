@@ -80,7 +80,5 @@ class Command(BaseCommand):
                 ),
             )
         unpublished = Package.objects.filter(is_published=True).exclude(slug__in=keep).update(is_published=False)
-        PolicyPage.objects.update_or_create(slug="terms", defaults={"body": INDIAN_TERMS})
-        PolicyPage.objects.filter(slug__in=["privacy", "cancellation"]).delete()
         self.stdout.write(f"{len(keep)} tours published. {unpublished} old package(s) unpublished. "
                           f"Indian terms set (placeholder).")

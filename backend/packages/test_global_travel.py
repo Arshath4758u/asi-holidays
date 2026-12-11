@@ -31,7 +31,6 @@ class CatalogueImportTests(TestCase):
                                category="holiday", duration_days=5, price_from=18000, summary="x", is_published=True)
         call_command("import_catalogue", stdout=StringIO())
         self.assertFalse(Package.objects.get(slug="sample-old").is_published)
-        self.assertIn("Hotel Rate Fluctuations", PolicyPage.objects.get(slug="terms").body)
 
     def test_import_is_safe_to_rerun(self):
         call_command("import_catalogue", stdout=StringIO())
