@@ -30,6 +30,7 @@ import Destinations from "./pages/Destinations";
 import DestinationDetail from "./pages/DestinationDetail";
 import DestinationFinder from "./pages/DestinationFinder";
 import Account from "./pages/Account";
+import PlanningTools from "./pages/PlanningTools";
 
 function RouteEffects() {
   const { pathname, hash } = useLocation();
@@ -56,6 +57,7 @@ export default function App() {
           <Route path="/thank-you" element={<ThankYou />} />
           <Route path="/policies" element={<Policies />} />
           <Route path="/plan" element={<Planner />} />
+          <Route path="/planning-tools" element={<PlanningTools />} />
           <Route path="/quiz" element={<Quiz />} />
           <Route path="/rooms/new" element={<RoomNew />} />
           <Route path="/room/:code" element={<Room />} />

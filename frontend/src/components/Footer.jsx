@@ -25,11 +25,7 @@ export default function Footer() {
         <div>
           <h4>Plan your trip</h4>
           <p><Link to="/plan">Plan with AI</Link></p>
-          <p><Link to="/quiz">Find your travel style</Link></p>
-          <p><Link to="/find">Search by length and budget</Link></p>
-          <p><Link to="/cost-simulator">Estimate a trip cost</Link></p>
-          <p><Link to="/rooms/new">Plan a group trip</Link></p>
-          <p><Link to="/leave-planner">Plan a long weekend with your leave days</Link></p>
+          <p><Link to="/planning-tools">All planning tools</Link></p>
           <p><Link to="/faq">Questions and answers</Link></p>
         </div>
 
@@ -40,10 +36,13 @@ export default function Footer() {
           {s.address && <p>{s.address}</p>}
           <p><Link to="/contact">Send us an enquiry</Link></p>
           <p><Link to="/account">My account</Link></p>
-          <h4 className="footer-sub">Policies</h4>
-          <p><Link to="/policies#terms">Terms and conditions</Link></p>
-          <p><a href="/admin/">Staff login</a></p>
         </div>
+      </div>
+
+      <div className="wrap footer-legal">
+        <Link className="terms" to="/policies#terms">Terms and conditions</Link>
+        
+        <a href="/admin/">Staff login</a>
       </div>
     </footer>
   );

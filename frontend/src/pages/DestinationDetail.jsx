@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import Gallery3D from "../components/Gallery3D";
 import WhatsAppButton from "../components/WhatsAppButton";
 import { getDestination } from "../api";
 import { useDocumentTitle } from "../hooks";
@@ -36,6 +37,7 @@ export default function DestinationDetail() {
         </nav>
         <h1 className="h2">{d.name}</h1>
         <p className="lead-dark">{d.overview}</p>
+        <Gallery3D slug={slug} name={d.name} />
 
         <dl className="dest-facts">
           <div><dt>Group</dt><dd>{d.group}</dd></div>

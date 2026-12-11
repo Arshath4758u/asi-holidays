@@ -35,6 +35,7 @@ export default function Destinations() {
         <div className="grid">
           {shown.map((d) => (
             <article className="card dest-card" id={slugOf(d.name)} key={d.name}>
+              <img src={`/destinations/${slugOf(d.name)}.jpg`} alt={d.name} loading="lazy" onError={(e) => e.currentTarget.remove()} />
               <div className="card-body">
                 <p className="muted-light">{d.group}</p>
                 <h2 className="h3">{d.name}</h2>

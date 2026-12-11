@@ -5,6 +5,7 @@ import App from "./App.jsx";
 import { SiteProvider } from "./site.jsx";
 import { initAnalytics } from "./analytics";
 import "./styles.css";
+import "./theme.css";
 
 initAnalytics();
 

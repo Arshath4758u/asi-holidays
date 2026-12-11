@@ -1,0 +1,39 @@
+Save each photo here with exactly this name:
+UAE  ->  uae.jpg
+Georgia  ->  georgia.jpg
+Azerbaijan  ->  azerbaijan.jpg
+Egypt  ->  egypt.jpg
+Turkey  ->  turkey.jpg
+India  ->  india.jpg
+Malaysia  ->  malaysia.jpg
+Thailand  ->  thailand.jpg
+Saudi Arabia  ->  saudi-arabia.jpg
+Indonesia (Bali)  ->  indonesia-bali.jpg
+Vietnam  ->  vietnam.jpg
+Singapore  ->  singapore.jpg
+Sri Lanka  ->  sri-lanka.jpg
+Maldives  ->  maldives.jpg
+Mauritius  ->  mauritius.jpg
+Seychelles  ->  seychelles.jpg
+Oman  ->  oman.jpg
+Kenya  ->  kenya.jpg
+South Africa  ->  south-africa.jpg
+Nepal  ->  nepal.jpg
+Kazakhstan  ->  kazakhstan.jpg
+Uzbekistan  ->  uzbekistan.jpg
+Australia  ->  australia.jpg
+China  ->  china.jpg
+Japan  ->  japan.jpg
+South Korea  ->  south-korea.jpg
+Europe (Grand Tours)  ->  europe-grand-tours.jpg
+Western Europe  ->  western-europe.jpg
+Central Europe  ->  central-europe.jpg
+UK & France  ->  uk-france.jpg
+USA & Canada  ->  usa-canada.jpg
+Czech Republic  ->  czech-republic.jpg
+Italy  ->  italy.jpg
+Greece  ->  greece.jpg
+Spain  ->  spain.jpg
+Switzerland  ->  switzerland.jpg
+
+Country page gallery: up to 6 photos, e.g. thailand.jpg, thailand-2.jpg ... thailand-6.jpg
