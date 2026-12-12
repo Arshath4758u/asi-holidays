@@ -1,14 +1,73 @@
 {% extends "admin/index.html" %}
 {% load dashboard %}
+{% block extrastyle %}{{ block.super }}
+<style>
+  .asi-hero { padding: 6px 0 28px; border-bottom: 1px solid var(--border-color); margin-bottom: 32px; }
+  .asi-hero .asi-eyebrow { font-size: 10.5px; letter-spacing: .28em; text-transform: uppercase; color: var(--link-fg); }
+  #content .asi-hero h2 { font-family: var(--asi-serif); font-weight: 500; font-size: clamp(40px, 6vw, 76px); line-height: 1; margin: 14px 0 6px; letter-spacing: -.01em; color: var(--body-loud-color); }
+  #content .asi-hero h2 em { font-style: italic; color: var(--link-fg); }
+  .asi-hero p { margin: 0; color: var(--body-quiet-color); }
+  .asi-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0 28px; margin: 30px 0 34px; border-top: 1px solid var(--body-fg); }
+  .asi-stat { padding: 14px 0 8px; border-bottom: 1px solid var(--border-color); }
+  .asi-stat small { display: block; font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--body-quiet-color); }
+  .asi-stat b { display: block; font-family: var(--asi-serif); font-weight: 500; font-size: 56px; line-height: 1.1; color: var(--body-loud-color); }
+  .asi-stat b.hot { color: var(--error-fg); }
+  .asi-stat b.live { color: var(--link-fg); }
+  .asi-label { font-size: 10.5px; letter-spacing: .28em; text-transform: uppercase; color: var(--link-fg); margin: 0 0 14px; }
+  .asi-shortcuts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 30px; }
+  .asi-card { display: flex; flex-direction: column; justify-content: space-between; min-height: 150px; padding: 20px 20px 18px; background: #2a1a12; border: 1px solid #2a1a12; border-radius: 4px; transition: transform .25s, border-color .25s, background .25s; }
+  .asi-card:hover { transform: translateY(-3px); border-color: var(--accent); background: #3a2315; }
+  .asi-card .n { font-size: 10.5px; letter-spacing: .28em; color: var(--accent); }
+  .asi-card h3 { margin: 10px 0 0; padding: 0; border: 0; background: none; font-family: var(--asi-serif); font-weight: 500; font-size: 2rem; line-height: 1.05; color: #efe6dc; }
+  .asi-card .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 18px; }
+  .asi-card .ln { width: 34px; height: 1px; background: var(--accent); transition: width .3s; }
+  .asi-card:hover .ln { width: 70px; }
+  .asi-card .pill { border: 1px solid var(--accent); color: var(--accent); border-radius: 99px; padding: 5px 14px; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; }
+  .asi-card:hover .pill { background: var(--accent); color: #1b110b; }
+  a.asi-card, a.asi-card:link, a.asi-card:visited, a.asi-card:hover { color: #efe6dc; text-decoration: none; }
+  .asi-insights { display: inline-block; margin: 0 0 34px; font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; border-bottom: 1px solid var(--accent); padding-bottom: 4px; }
+  .dashboard #content > h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+{% endblock %}
 {% block content %}
 {% dashboard_counts as c %}
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:24px">
-  <div style="background:#fff;border:1px solid #e0d8c4;border-radius:10px;padding:12px"><small>New enquiries</small><div style="font-size:28px;font-weight:700">{{ c.new_enquiries }}</div></div>
-  <div style="background:#fff;border:1px solid #e0d8c4;border-radius:10px;padding:12px"><small>Hot leads</small><div style="font-size:28px;font-weight:700;color:#b3261e">{{ c.hot_leads }}</div></div>
-  <div style="background:#fff;border:1px solid #e0d8c4;border-radius:10px;padding:12px"><small>Packages live</small><div style="font-size:28px;font-weight:700">{{ c.packages_live }}</div></div>
-  <div style="background:#fff;border:1px solid #e0d8c4;border-radius:10px;padding:12px"><small>Replies awaiting approval</small><div style="font-size:28px;font-weight:700">{{ c.awaiting_approval }}</div></div>
-  <div style="background:#fff;border:1px solid #e0d8c4;border-radius:10px;padding:12px"><small>Quotes to review</small><div style="font-size:28px;font-weight:700">{{ c.quotes_to_review }}</div></div>
+{% url 'admin:packages_package_changelist' as u_pkg %}
+{% url 'admin:packages_package_add' as u_pkg_add %}
+{% url 'admin:quotes_quote_changelist' as u_quote %}
+{% url 'admin:quotes_quote_add' as u_quote_add %}
+{% url 'admin:ai_replydraft_changelist' as u_reply %}
+{% url 'admin:trust_consultant_changelist' as u_cons %}
+{% url 'admin:trust_consultant_add' as u_cons_add %}
+<div class="asi-hero">
+  <div class="asi-eyebrow">ASI Global Travel · Staff</div>
+  <h2 id="asi-greeting">Welcome, <em>{% firstof request.user.first_name request.user.get_username %}</em></h2>
+  <p>Your day at a glance</p>
 </div>
-<p style="margin:0 0 20px"><a href="/admin/insights/insightreport/" style="font-weight:700">Weekly insights reports &rarr;</a></p>
+<script>
+  (function () {
+    var h = new Date().getHours();
+    var g = h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
+    var el = document.getElementById("asi-greeting");
+    if (el && el.firstChild) el.firstChild.nodeValue = g + ", ";
+  })();
+</script>
+
+<div class="asi-stats">
+  <div class="asi-stat"><small>New enquiries</small><b>{{ c.new_enquiries }}</b></div>
+  <div class="asi-stat"><small>Hot leads</small><b class="hot">{{ c.hot_leads }}</b></div>
+  <div class="asi-stat"><small>Packages live</small><b class="live">{{ c.packages_live }}</b></div>
+  <div class="asi-stat"><small>Replies awaiting approval</small><b>{{ c.awaiting_approval }}</b></div>
+  <div class="asi-stat"><small>Quotes to review</small><b>{{ c.quotes_to_review }}</b></div>
+</div>
+
+<div class="asi-label">Most used</div>
+<div class="asi-shortcuts">
+  <a class="asi-card" href="{{ u_pkg|default:'/admin/' }}"><div><span class="n">01</span><h3>Packages</h3></div><div class="row"><span class="ln"></span>{% if u_pkg_add %}<span class="pill">Open</span>{% endif %}</div></a>
+  <a class="asi-card" href="{{ u_quote|default:'/admin/' }}"><div><span class="n">02</span><h3>Quotes</h3></div><div class="row"><span class="ln"></span><span class="pill">Open</span></div></a>
+  <a class="asi-card" href="{{ u_reply|default:'/admin/' }}"><div><span class="n">03</span><h3>Reply drafts</h3></div><div class="row"><span class="ln"></span><span class="pill">Review</span></div></a>
+  <a class="asi-card" href="{{ u_cons|default:'/admin/' }}"><div><span class="n">04</span><h3>Consultants</h3></div><div class="row"><span class="ln"></span><span class="pill">Open</span></div></a>
+</div>
+
+<a class="asi-insights" href="/admin/insights/insightreport/">Weekly insights reports &rarr;</a>
 {{ block.super }}
 {% endblock %}

@@ -4,6 +4,7 @@ import { useParams } from "react-router-dom";
 import { getRoom, voteRoom } from "../api";
 import { rupees, useDocumentTitle } from "../hooks";
 import WhatsAppButton from "../components/WhatsAppButton";
+import { packageImage, photoFallback } from "../components/pkgImage";
 
 function store(key, make) {
   try {
@@ -64,7 +65,7 @@ export default function Room() {
         <div className="grid">
           {room.options.map((o) => (
             <article className="card" key={o.id}>
-              {o.package.image ? <img src={o.package.image} alt={o.package.title} /> : <div className="ph">Photo coming soon</div>}
+              {packageImage(o.package) ? <img src={packageImage(o.package)} alt={o.package.title} onError={(e) => photoFallback(e, o.package)} /> : <div className="ph" />}
               <div className="card-body">
                 <h3>{o.package.title}</h3>
                 <p className="meta">{formatAmount(o.per_person, o.currency, cur, rates)} per person · {o.votes} {o.votes === 1 ? "vote" : "votes"}</p>

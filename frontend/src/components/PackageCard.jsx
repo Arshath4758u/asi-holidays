@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { packagePrice, useCurrency, useRates } from "../currency";
+import { packageImage, photoFallback } from "./pkgImage";
 
 export default function PackageCard({ pkg, reason, badge }) {
   const code = useCurrency();
@@ -9,7 +10,7 @@ export default function PackageCard({ pkg, reason, badge }) {
   return (
     <article className="card">
       <Link to={`/packages/${pkg.slug}`} className="card-link">
-        {pkg.image ? <img src={pkg.image} alt={pkg.title} loading="lazy" /> : <div className="ph">Photo coming soon</div>}
+        {packageImage(pkg) ? <img src={packageImage(pkg)} alt={pkg.title} loading="lazy" onError={(e) => photoFallback(e, pkg)} /> : <div className="ph" />}
         <div className="card-body">
           {badge && <span className={`badge ${badge.tone}`}>{badge.text}</span>}
           <h3>{pkg.title}</h3>

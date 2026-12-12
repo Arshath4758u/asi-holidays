@@ -6,11 +6,24 @@ import { packagePrice, useCurrency, useRates } from "../currency";
 import EnquiryForm from "../components/EnquiryForm";
 import WhatsAppButton from "../components/WhatsAppButton";
 import SaveTrip from "../components/SaveTrip";
+import { packageImage, photoFallback } from "../components/pkgImage";
 
 // Itinerary lines are stored as "Label||text" (for example "Day 1 – Arrival||Arrive at ...").
 const splitDay = (line) => {
   const [label, ...rest] = line.split("||");
-  return rest.length ? { label: label.trim(), text: rest.join("||").trim() } : { label: "", text: line };
+  if (!rest.length) return { label: "", text: line };
+  // Long headings ("DAY 1 – ARRIVAL IN TOKYO") get a full-width row so they do not overlap the text.
+  if (label.trim().length > 20 && !/[a-z]/.test(label)) return { label: label.trim(), text: rest.join("||").trim(), stack: true };
+  // Safety net for older saved data: one long line cut in the middle of a word, with the separator
+  // inserted at the cut ("Airpo||rt"). Join it back and split the capitals heading from the text.
+  if (label.trim().length > 20) {
+    const words = (label + " " + rest.join("||")).replace(/\s+/g, " ").trim().split(" ");
+    let n = 0;
+    while (n < words.length && !/[a-z]/.test(words[n])) n++;
+    if (n > 0 && n < words.length) return { label: words.slice(0, n).join(" "), text: words.slice(n).join(" "), stack: true };
+    return { label: "", text: words.join(" ") };
+  }
+  return { label: label.trim(), text: rest.join("||").trim() };
 };
 
 export default function PackageDetail() {
@@ -52,16 +65,16 @@ export default function PackageDetail() {
         {pkg.departure_cities && <p className="muted-light">Available from {pkg.departure_cities}</p>}
         <div className="layout-detail">
           <div>
-            {pkg.image ? <img className="detail-img" src={pkg.image} alt={pkg.title} /> : <div className="ph detail-img">Photo coming soon</div>}
+            {packageImage(pkg) ? <img className="detail-img" src={packageImage(pkg)} alt={pkg.title} onError={(e) => photoFallback(e, pkg)} /> : <div className="ph detail-img" />}
             <p>{pkg.summary}</p>
             {pkg.highlights.length > 0 && (<><h2 className="h3">Highlights</h2><ul>{pkg.highlights.map((d, i) => <li key={i}>{d}</li>)}</ul></>)}
             {pkg.itinerary.length > 0 && (
               <>
                 <h2 className="h3">Itinerary</h2>
                 {pkg.itinerary.map((d, i) => {
-                  const { label, text } = splitDay(d);
+                  const { label, text, stack } = splitDay(d);
                   return (
-                    <div className="day" key={i}>
+                    <div className={stack ? "day day-stack" : "day"} key={i}>
                       <strong>{label || `Day ${i + 1}`}</strong>
                       <span>{text}</span>
                     </div>

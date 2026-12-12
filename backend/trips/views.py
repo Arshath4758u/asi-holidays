@@ -58,6 +58,7 @@ def room_payload(room, request):
             "id": o.id,
             "package": {
                 "slug": p.slug, "title": p.title, "summary": p.summary, "duration_days": p.duration_days,
+                "destination": p.destination,
                 "image": request.build_absolute_uri(p.image.url) if p.image else None,
             },
             "votes": len(voters), "voters": voters,

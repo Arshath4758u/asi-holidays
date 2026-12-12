@@ -2,6 +2,7 @@
 import { useLocation } from "react-router-dom";
 import { getPolicies } from "../api";
 import { useDocumentTitle } from "../hooks";
+import { TERMS_TEXT } from "../data/terms";
 
 // Turns policy text into readable paragraphs. Removes the title if it is repeated in the text,
 // removes paragraphs that appear more than once, and makes "Label: text" labels bold.
@@ -34,7 +35,11 @@ export default function Policies() {
   const { hash } = useLocation();
   const [items, setItems] = useState([]);
 
-  useEffect(() => { getPolicies().then(setItems).catch(() => {}); }, []);
+  // A page that still holds the placeholder text is not shown to customers. The Terms page falls back to the built-in terms.
+  const showable = (list) => list
+    .map((p) => (/TO BE SUPPLIED/i.test(p.body || "") ? (p.slug === "terms" ? { ...p, body: TERMS_TEXT } : null) : p))
+    .filter(Boolean);
+  useEffect(() => { getPolicies().then((list) => setItems(showable(list))).catch(() => {}); }, []);
   useEffect(() => {
     if (items.length && hash) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "smooth" });
   }, [items, hash]);

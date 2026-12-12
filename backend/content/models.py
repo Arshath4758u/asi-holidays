@@ -32,9 +32,9 @@ class SiteSettings(models.Model):
 
 class PolicyPage(models.Model):
     class Slug(models.TextChoices):
-        
+        PRIVACY = "privacy", "Privacy policy"
         TERMS = "terms", "Terms and conditions"
-        
+        CANCELLATION = "cancellation", "Cancellation and refunds"
 
     slug = models.CharField(max_length=20, choices=Slug.choices, unique=True)
     body = models.TextField(blank=True)

@@ -61,6 +61,7 @@ input:focus-visible, textarea:focus-visible, .btn:focus-visible, a:focus-visible
 /* tiles + cards */
 .kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
 .kind { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: .7rem; text-decoration: none; }
+.kind-img { display: block; width: 100%; height: 150px; object-fit: cover; object-position: center 40%; border-radius: 10px; }
 .kind h3 { margin: .6rem .3rem .2rem; color: var(--navy); font-size: 1.05rem; }
 .ph { background: var(--ph); color: #6a76a3; border-radius: 10px; min-height: 110px; display: grid; place-items: center; font-size: .85rem; }
 .ph.tall { min-height: 240px; }
@@ -90,6 +91,8 @@ input:focus-visible, textarea:focus-visible, .btn:focus-visible, a:focus-visible
 .crumbs a { text-decoration: none; }
 .day { display: grid; grid-template-columns: 70px 1fr; gap: .8rem; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: .7rem .9rem; margin-bottom: .6rem; }
 .day strong { color: #8a5a00; }
+.day-stack { grid-template-columns: 1fr; gap: .25rem; }
+.day span, .day strong { overflow-wrap: anywhere; }
 .side-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1.2rem; position: sticky; top: 80px; }
 .layout-contact .side-card { position: static; }
 .layout-contact { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.5rem; align-items: start; }

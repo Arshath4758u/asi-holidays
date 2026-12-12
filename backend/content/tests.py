@@ -8,9 +8,6 @@ class ContentApiTests(APITestCase):
         self.assertIn("whatsapp_number", r.json())
         self.assertIn("response_time", r.json())
 
-    def test_only_terms_and_conditions_page_exists(self):
+    def test_three_policies_seeded(self):
         r = self.client.get("/api/policies/")
-        self.assertEqual({p["slug"] for p in r.json()}, {"terms"})
-        body = r.json()[0]["body"]
-        self.assertIn("Hotel Rate Fluctuations", body)
-        self.assertTrue(body.rstrip().endswith("TRAVEL CLUB HOLIDAYS"))
+        self.assertEqual({p["slug"] for p in r.json()}, {"privacy", "terms", "cancellation"})

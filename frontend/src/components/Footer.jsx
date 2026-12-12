@@ -41,7 +41,6 @@ export default function Footer() {
 
       <div className="wrap footer-legal">
         <Link className="terms" to="/policies#terms">Terms and conditions</Link>
-        
         <a href="/admin/">Staff login</a>
       </div>
     </footer>

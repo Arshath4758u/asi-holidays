@@ -1,31 +1,179 @@
 {% extends "admin/base.html" %}
 {% load static %}
 {% block extrastyle %}{{ block.super }}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;display=swap">
 <style>
-  @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap");
-  :root { --navy: #0b1b44; --gold: #f2a51a; --cream: #faf5ec; --line: #e9e1cf; --ink: #1a2447; --muted: #5a6486; }
-  body, #container { background: var(--cream); color: var(--ink); font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
-  #header { background: var(--navy); color: #fff; }
-  #header a:link, #header a:visited, #site-name a { color: #fff; }
-  #site-name a { font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: 1.2rem; }
-  #user-tools, #user-tools a { color: #fff; }
-  #content h1, #content-main h1 { font-family: "Playfair Display", Georgia, serif; color: var(--navy); }
-  .module { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-  .module h2, .module caption, .module h3 { background: var(--navy); color: #fff; font-family: "Plus Jakarta Sans", sans-serif; }
-  .module th, .module td, .module tr { border-color: var(--line); }
-  a:link, a:visited { color: var(--navy); }
-  .button, input[type=submit], input[type=button], .submit-row input, a.button { background: var(--gold); color: var(--navy); border: 0; border-radius: 10px; font-weight: 700; padding: 8px 14px; }
-  .button:hover, input[type=submit]:hover { background: #e09510; }
-  .submit-row { background: #fff; border: 1px solid var(--line); border-radius: 12px; }
-  .submit-row a.deletelink { color: #b3261e; }
-  input[type=text], input[type=number], input[type=email], input[type=date], textarea, select { border: 1px solid #cfc6b2; border-radius: 8px; }
-  #changelist-filter h2 { background: var(--navy); color: #fff; }
-  .object-tools a:link, .object-tools a:visited { background: var(--gold); color: var(--navy); border-radius: 10px; font-weight: 700; }
-  .object-tools a:hover { background: #e09510; }
-  .paginator { background: #fff; }
-  .breadcrumbs { background: transparent; color: var(--muted); }
+  /* ASI Global Travel admin: espresso, ivory and champagne gold.
+     Styling only. Every admin page, form, filter and action works exactly as before. */
+  html, html[data-theme], html:not([data-theme]) {
+    --primary: #2a1a12;
+    --secondary: #3a2315;
+    --accent: #d4b483;
+    --primary-fg: #f3eee6;
+    --body-fg: #2a1a12;
+    --body-bg: #f3eee6;
+    --body-quiet-color: #6f6156;
+    --body-loud-color: #120a06;
+    --header-color: #efe6dc;
+    --header-branding-color: #d4b483;
+    --header-bg: #2a1a12;
+    --header-link-color: #efe6dc;
+    --breadcrumbs-fg: #bfb0a2;
+    --breadcrumbs-link-fg: #efe6dc;
+    --breadcrumbs-bg: #3a2315;
+    --link-fg: #7a5a2f;
+    --link-hover-color: #2a1a12;
+    --link-selected-fg: #7a5a2f;
+    --hairline-color: #e6ddd0;
+    --border-color: #ddd3c6;
+    --error-fg: #b3402a;
+    --message-success-bg: #e8efdc;
+    --message-warning-bg: #f6ecd2;
+    --message-error-bg: #f6dcd5;
+    --darkened-bg: #ebe4d8;
+    --selected-bg: #f1e6d0;
+    --selected-row: #f6edda;
+    --button-fg: #1b110b;
+    --button-bg: #d4b483;
+    --button-hover-bg: #c19f6c;
+    --default-button-bg: #d4b483;
+    --default-button-hover-bg: #c19f6c;
+    --close-button-bg: #8a7b70;
+    --close-button-hover-bg: #6f6156;
+    --delete-button-bg: #b3402a;
+    --delete-button-hover-bg: #8f3220;
+    --object-tools-fg: #1b110b;
+    --object-tools-bg: #d4b483;
+    --object-tools-hover-bg: #c19f6c;
+    --font-family-primary: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --asi-serif: "Cormorant Garamond", Georgia, serif;
+    color-scheme: light;
+  }
+
+  body, #container { background: var(--body-bg); color: var(--body-fg); font-family: var(--font-family-primary); }
+  a:link, a:visited { color: var(--link-fg); }
+  a:hover, a:focus { color: var(--link-hover-color); }
+
+  /* Header: espresso with a champagne hairline */
+  #header { background: var(--header-bg); color: var(--header-color); padding: 16px 32px; border-bottom: 1px solid rgba(212,180,131,.45); }
+  #header a:link, #header a:visited, #site-name a { color: #efe6dc; }
+  #header a:hover { color: var(--accent); }
+  #site-name { margin: 0; }
+  #site-name a, #site-name a:link, #site-name a:visited { font-family: var(--asi-serif); font-weight: 500; font-size: 1.7rem; letter-spacing: .01em; color: #efe6dc; }
+  #site-name a em { color: var(--accent); font-style: italic; }
+  #site-name a small { display: block; font-family: var(--font-family-primary); font-size: 10px; letter-spacing: .28em; text-transform: uppercase; color: var(--accent); margin-bottom: 2px; }
+  #user-tools { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #bfb0a2; }
+  #user-tools a, #user-tools a:link, #user-tools a:visited { color: #efe6dc; border-bottom: 1px solid rgba(212,180,131,.4); }
+  #user-tools a:hover { color: var(--accent); border-color: var(--accent); }
+  .theme-toggle { filter: invert(.85) sepia(.4); }
+
+  div.breadcrumbs { background: var(--breadcrumbs-bg); color: var(--breadcrumbs-fg); padding: 10px 32px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; border: 0; }
+  div.breadcrumbs a { color: var(--breadcrumbs-link-fg); }
+  div.breadcrumbs a:hover { color: var(--accent); }
+
+  /* Headings */
+  #content h1, #content-main h1, .main h1 { font-family: var(--asi-serif); font-weight: 500; font-size: 2.6rem; letter-spacing: -.01em; color: var(--body-loud-color); margin: 0 0 22px; line-height: 1.05; }
+  #content h2 { font-family: var(--asi-serif); font-weight: 500; font-size: 1.6rem; color: var(--body-loud-color); }
+  #content { padding: 28px 40px 60px; }
+  #content-related { background: transparent; }
+
+  /* Sidebar nav */
+  #nav-sidebar { background: #ebe4d8; border-right: 1px solid var(--border-color); }
+  #nav-sidebar .module th, #nav-sidebar .module caption a { font-family: var(--font-family-primary); }
+  #nav-sidebar .current-app .section:link, #nav-sidebar .current-app .section:visited { color: var(--body-loud-color); }
+  #nav-sidebar .current-model { background: var(--selected-bg); }
+  .toggle-nav-sidebar { background: #ebe4d8; border-right: 1px solid var(--border-color); color: var(--link-fg); }
+  .toggle-nav-sidebar:hover, .toggle-nav-sidebar:focus { background: var(--selected-bg); }
+
+  /* Modules */
+  .module { background: #fcfaf6; border: 1px solid var(--border-color); border-radius: 6px; overflow: hidden; margin-bottom: 24px; }
+  .module h2, .module caption, .inline-group h2, .module h3 {
+    background: transparent; color: var(--body-loud-color);
+    font-family: var(--asi-serif); font-weight: 500; font-size: 1.45rem; letter-spacing: 0; text-transform: none;
+    padding: 14px 16px 12px; border-bottom: 1px solid var(--accent);
+  }
+  .module caption a.section:link, .module caption a.section:visited { color: var(--body-loud-color); }
+  .module caption a.section:hover { color: var(--link-fg); font-style: italic; }
+  .module th, .module td, .module tr { border-color: var(--hairline-color); }
+  .module td, .module th { padding: 10px 12px; }
+  .module th a, .module th { font-weight: 500; }
+  tr:nth-child(even) td, tr:nth-child(even) th { background: transparent; }
+  .app-list th[scope=row] a { font-weight: 500; }
+  .addlink, .changelink { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+
+  /* Tables / changelists */
+  thead th, #changelist table thead th { background: transparent; color: var(--body-quiet-color); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; font-weight: 600; border-bottom: 1px solid var(--body-fg); }
+  thead th a:link, thead th a:visited { color: var(--body-quiet-color); }
+  thead th.sorted { background: transparent; }
+  #changelist table tbody tr:hover td, #changelist table tbody tr:hover th { background: var(--selected-row); }
+  tr.selected td, tr.selected th { background: var(--selected-bg); }
+  #changelist .actions { background: #ebe4d8; border-color: var(--border-color); }
+  #toolbar { background: #fcfaf6; border-color: var(--border-color); border-radius: 99px; padding: 10px 18px; }
+  #changelist-search input[type=text] { border-radius: 99px; padding: 8px 16px; }
+  #changelist-filter { background: #fcfaf6; border: 1px solid var(--border-color); border-radius: 6px; overflow: hidden; }
+  #changelist-filter h2 { background: var(--primary); color: #efe6dc; font-family: var(--font-family-primary); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; border: 0; padding: 12px 16px; }
+  #changelist-filter h3 { background: transparent; border: 0; font-family: var(--font-family-primary); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--body-quiet-color); padding: 12px 16px 2px; }
+  #changelist-filter li.selected { border-left-color: var(--accent); }
+  #changelist-filter li.selected a { color: var(--body-loud-color); font-weight: 600; }
+  .paginator { background: transparent; border-color: var(--border-color); }
+  .paginator a:link, .paginator a:visited { background: var(--primary); color: #efe6dc; border-radius: 99px; }
+  .paginator a:hover { background: var(--accent); color: #1b110b; }
+  .paginator .this-page { background: transparent; color: var(--link-fg); font-weight: 700; }
+
+  /* Buttons */
+  .button, input[type=submit], input[type=button], .submit-row input, a.button {
+    background: var(--accent); color: #1b110b; border: 1px solid var(--accent); border-radius: 99px;
+    font-family: var(--font-family-primary); font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; padding: 10px 22px;
+    transition: background .2s, color .2s, border-color .2s;
+  }
+  .button:hover, input[type=submit]:hover, input[type=button]:hover, .submit-row input:hover, a.button:hover, .button:focus, input[type=submit]:focus { background: #c19f6c; border-color: #c19f6c; color: #1b110b; }
+  .button.default, input[type=submit].default, .submit-row input.default { background: var(--primary); border-color: var(--primary); color: var(--accent); }
+  .button.default:hover, input[type=submit].default:hover, .submit-row input.default:hover { background: var(--secondary); border-color: var(--secondary); color: #efe6dc; }
+  .submit-row { background: #fcfaf6; border: 1px solid var(--border-color); border-radius: 6px; }
+  .submit-row a.deletelink, .submit-row a.deletelink:link, .submit-row a.deletelink:visited { background: transparent; color: var(--error-fg); border: 1px solid var(--error-fg); border-radius: 99px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; padding: 10px 22px; height: auto; }
+  .submit-row a.deletelink:hover { background: var(--error-fg); color: #fff; }
+  .object-tools a:link, .object-tools a:visited { background: var(--object-tools-bg); color: var(--object-tools-fg); border-radius: 99px; font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; padding: 8px 18px; }
+  .object-tools a:hover, .object-tools a:focus { background: var(--object-tools-hover-bg); }
+  .object-tools li { margin-left: 8px; }
+  .object-tools a.addlink { background-image: none; }
+
+  /* Forms */
+  input[type=text], input[type=password], input[type=email], input[type=url], input[type=number], input[type=date], input[type=time], input[type=search], input[type=tel], textarea, select, .vTextField {
+    border: 1px solid #cfc3b3; border-radius: 4px; background: #fffdf9; color: var(--body-fg); font-family: var(--font-family-primary);
+  }
+  input:focus, textarea:focus, select:focus { border-color: var(--accent); outline: 2px solid rgba(212,180,131,.45); outline-offset: 0; }
+  fieldset.module { border-radius: 6px; }
+  fieldset.module h2 { font-size: 1.35rem; }
+  .form-row { border-color: var(--hairline-color); }
+  label, .aligned label { font-weight: 500; }
+  .help, form .help { color: var(--body-quiet-color); }
+  .errornote, ul.errorlist { border-radius: 4px; }
+  ul.messagelist li { border-radius: 4px; border-left: 3px solid var(--accent); color: var(--body-fg); }
+  .inline-group .tabular thead th { background: transparent; }
+  .selector .selector-available h2, .selector .selector-chosen h2 { background: var(--primary); color: #efe6dc; font-family: var(--font-family-primary); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+  .selector-chosen h2 { background: var(--secondary); }
+
+  /* Recent actions sidebar */
+  #content-related .module { background: #fcfaf6; }
+
+  /* Login */
+  body.login { background: radial-gradient(ellipse 80% 60% at 50% 0%, #3a2315 0%, #120a06 70%) fixed; color: #efe6dc; }
+  body.login #container { background: #fcfaf6; color: var(--body-fg); border: 1px solid rgba(212,180,131,.5); border-radius: 6px; box-shadow: 0 30px 80px rgba(0,0,0,.45); overflow: hidden; }
+  body.login #header { border-bottom: 1px solid var(--accent); justify-content: center; text-align: center; }
+  body.login #content { padding: 28px 32px 32px; }
+  body.login .form-row label { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--body-quiet-color); }
+  body.login .submit-row { background: transparent; border: 0; padding-top: 6px; }
+  body.login .submit-row input { width: 100%; }
+  body.login .password-reset-link a { font-size: 12px; }
+
+  @media (max-width: 767px) {
+    #header { padding: 14px 16px; }
+    #content { padding: 20px 16px 48px; }
+    div.breadcrumbs { padding: 10px 16px; }
+    #content h1, #content-main h1 { font-size: 2.1rem; }
+  }
 </style>
 {% endblock %}
 {% block branding %}
-<h1 id="site-name"><a href="{% url 'admin:index' %}">ASI Global Travel · Staff</a></h1>
+<h1 id="site-name"><a href="{% url 'admin:index' %}"><small>Staff</small>ASI <em>Global Travel</em></a></h1>
 {% endblock %}

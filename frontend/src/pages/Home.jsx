@@ -10,11 +10,11 @@ import Globe from "../components/Globe";
 import { DESTINATIONS, slugOf } from "../data/destinations";
 const KINDS = [
   ["India holidays", "/packages?region=india", "india"],
-  ["International tours", "/packages?region=international", "switzerland"],
+  ["International tours", "/packages?region=international", "western-europe"],
   ["Honeymoon packages", "/packages?category=honeymoon", "maldives"],
-  ["Family holidays", "/packages?category=family", "singapore"],
-  ["Group tours", "/packages?category=group", "europe-grand-tours"],
-  ["Corporate travel", "/packages?category=corporate", "uae"],
+  ["Family holidays", "/packages?category=family", "singapore-5"],
+  ["Group tours", "/packages?category=group", "turkey-3"],
+  ["Corporate travel", "/packages?category=corporate", "singapore-3"],
 ];
 
 export default function Home() {
@@ -139,7 +139,7 @@ export default function Home() {
           <SearchBox />
           <div className="kinds">
             {KINDS.map(([label, to, photo]) => (
-              <Link key={label} to={to} className="kind"><div className="ph" style={{ background: `url(/destinations/${photo}.jpg) center / cover` }} /><h3>{label}</h3></Link>
+              <Link key={label} to={to} className="kind"><img className="kind-img" src={`/destinations/${photo}.jpg`} alt={label} loading="lazy" /><h3>{label}</h3></Link>
             ))}
           </div>
         </div>
